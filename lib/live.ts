@@ -95,6 +95,11 @@ export function getLiveHistory(ticker: string): (LiveTickerResult & { openDate: 
     });
 }
 
+/** Official daily bars as last recorded by the bot (fallback when Yahoo is not reachable) */
+export function getRecordedBars(ticker: string): { date: string; open: number; close: number }[] {
+  return read<{ tickers: Record<string, { date: string; open: number; close: number }[]> }>("reference.json")?.tickers[ticker] ?? [];
+}
+
 /** Date of the first recorded closure (the live record starts there) */
 export function getLiveSince(): string | null {
   if (!existsSync(DIR)) return null;

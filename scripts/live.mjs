@@ -43,7 +43,13 @@ async function getJson(url, headers = {}) {
 
 const cg = (path) => getJson(`https://pro-api.coingecko.com/api/v3${path}`, { "x-cg-pro-api-key": KEY });
 
-async function dailyBars(ticker) {
+const barsCache = new Map();
+const dailyBars = (ticker) => {
+  if (!barsCache.has(ticker)) barsCache.set(ticker, fetchDailyBars(ticker));
+  return barsCache.get(ticker);
+};
+
+async function fetchDailyBars(ticker) {
   for (const host of ["query1", "query2"]) {
     try {
       const j = await getJson(`https://${host}.finance.yahoo.com/v8/finance/chart/${ticker}?range=1mo&interval=1d`, {
@@ -210,6 +216,24 @@ function writeSummary() {
   save(join(LIVE, "summary.json"), summary);
 }
 
+// ---------- 3. official closes as a fallback for the app ----------
+// Some hosts block Yahoo from cloud IPs. The app falls back to these closes (updated hourly with
+// every bot commit). Only finished sessions are stored, so the file changes once a day.
+
+async function writeReference(market) {
+  const file = join(LIVE, "reference.json");
+  const prev = existsSync(file) ? load(file) : { tickers: {} };
+  const tickers = {};
+  for (const { ticker } of STOCKS) {
+    const ref = await dailyBars(ticker);
+    const bars = ref?.bars.filter((b) => b.date <= market.lastCloseDate).slice(-25);
+    const fresh = bars?.length ? bars.map((b) => ({ date: b.date, open: round(b.open, 4), close: round(b.close, 4) })) : null;
+    tickers[ticker] = fresh ?? prev.tickers[ticker] ?? [];
+  }
+  if (JSON.stringify(tickers) === JSON.stringify(prev.tickers)) return;
+  save(file, { source: "Yahoo Finance daily bars, recorded by scripts/live.mjs", updatedAt: new Date().toISOString(), tickers });
+}
+
 // ---------- main ----------
 
 const now = Date.now();
@@ -217,3 +241,4 @@ const market = marketState(now);
 console.log(`now ${new Date(now).toISOString()} · phase ${market.phase} · next open ${market.nextOpenDate}`);
 if (market.phase !== "open") await snapshot(now, market);
 await settle(now);
+await writeReference(market);
