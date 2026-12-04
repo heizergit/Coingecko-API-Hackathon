@@ -1,0 +1,43 @@
+name: Live forecast recorder
+
+# While the US market is closed: record every forecast once an hour.
+# After the open: score the closure against the real opening gap.
+# Each run commits to data/live/, so the git history proves the forecast existed before the open.
+on:
+  schedule:
+    - cron: "17 * * * *"        # hourly
+    - cron: "2 8,14 * * 1-5"    # extra runs just before 03:30 ET and 09:30 ET (winter time, UTC)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: live-recorder
+  cancel-in-progress: false
+
+jobs:
+  record:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Record snapshot and score finished closures
+        env:
+          COINGECKO_API_KEY: ${{ secrets.COINGECKO_API_KEY }}
+        run: node scripts/live.mjs
+
+      - name: Commit results
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/live
+          if git diff --cached --quiet; then echo "No changes"; exit 0; fi
+          git commit -m "Live forecast $(date -u +'%Y-%m-%d %H:%M') UTC"
+          git pull --rebase --quiet
+          git push
