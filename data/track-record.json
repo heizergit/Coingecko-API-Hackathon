@@ -1,0 +1,341 @@
+{
+  "generatedAt": "2026-12-03T13:39:44.274Z",
+  "method": "Onchain move of the largest Solana pool from the official close to 03:30 ET (before pre-market) vs. the actual opening gap. Baseline: open = last close.",
+  "overall": {
+    "early": {
+      "n": 2959,
+      "directionHitPct": 76.2,
+      "errorReductionPct": 20.5,
+      "maeBaselineBp": 125.8,
+      "maeModelBp": 100
+    },
+    "earlyWeekend": {
+      "n": 646,
+      "directionHitPct": 79.5,
+      "errorReductionPct": 26,
+      "maeBaselineBp": 145.7,
+      "maeModelBp": 107.8
+    },
+    "preOpen": {
+      "n": 2969,
+      "directionHitPct": 91.4,
+      "errorReductionPct": 48.7,
+      "maeBaselineBp": 126.4,
+      "maeModelBp": 64.9
+    }
+  },
+  "perTicker": {
+    "NVDA": {
+      "since": "2026-05-01",
+      "early": {
+        "n": 147,
+        "directionHitPct": 88.7,
+        "errorReductionPct": 37.3,
+        "maeBaselineBp": 165.2,
+        "maeModelBp": 103.6
+      },
+      "earlyWeekend": {
+        "n": 32,
+        "directionHitPct": 80,
+        "errorReductionPct": 29.3,
+        "maeBaselineBp": 239.3,
+        "maeModelBp": 169.2
+      },
+      "preOpen": {
+        "n": 146,
+        "directionHitPct": 98.2,
+        "errorReductionPct": 70.8,
+        "maeBaselineBp": 164.8,
+        "maeModelBp": 48.1
+      }
+    },
+    "TSLA": {
+      "since": "2026-02-11",
+      "early": {
+        "n": 203,
+        "directionHitPct": 80.4,
+        "errorReductionPct": 30.7,
+        "maeBaselineBp": 118.7,
+        "maeModelBp": 82.2
+      },
+      "earlyWeekend": {
+        "n": 43,
+        "directionHitPct": 87.9,
+        "errorReductionPct": 35.3,
+        "maeBaselineBp": 130.2,
+        "maeModelBp": 84.2
+      },
+      "preOpen": {
+        "n": 202,
+        "directionHitPct": 94.7,
+        "errorReductionPct": 64.7,
+        "maeBaselineBp": 117.7,
+        "maeModelBp": 41.5
+      }
+    },
+    "GOOGL": {
+      "since": "2025-07-19",
+      "early": {
+        "n": 342,
+        "directionHitPct": 75.8,
+        "errorReductionPct": 10.9,
+        "maeBaselineBp": 93.6,
+        "maeModelBp": 83.4
+      },
+      "earlyWeekend": {
+        "n": 75,
+        "directionHitPct": 80.9,
+        "errorReductionPct": 21.8,
+        "maeBaselineBp": 105.6,
+        "maeModelBp": 82.5
+      },
+      "preOpen": {
+        "n": 343,
+        "directionHitPct": 90.8,
+        "errorReductionPct": 37.9,
+        "maeBaselineBp": 93.1,
+        "maeModelBp": 57.8
+      }
+    },
+    "AAPL": {
+      "since": "2025-06-27",
+      "early": {
+        "n": 358,
+        "directionHitPct": 66.4,
+        "errorReductionPct": -16.9,
+        "maeBaselineBp": 54,
+        "maeModelBp": 63.1
+      },
+      "earlyWeekend": {
+        "n": 78,
+        "directionHitPct": 74.3,
+        "errorReductionPct": -7.8,
+        "maeBaselineBp": 57.9,
+        "maeModelBp": 62.4
+      },
+      "preOpen": {
+        "n": 357,
+        "directionHitPct": 88.2,
+        "errorReductionPct": 10.3,
+        "maeBaselineBp": 53.9,
+        "maeModelBp": 48.3
+      }
+    },
+    "AMZN": {
+      "since": "2025-07-01",
+      "early": {
+        "n": 357,
+        "directionHitPct": 74,
+        "errorReductionPct": 9.4,
+        "maeBaselineBp": 91.5,
+        "maeModelBp": 82.9
+      },
+      "earlyWeekend": {
+        "n": 78,
+        "directionHitPct": 79.6,
+        "errorReductionPct": 9,
+        "maeBaselineBp": 99.4,
+        "maeModelBp": 90.5
+      },
+      "preOpen": {
+        "n": 357,
+        "directionHitPct": 89.3,
+        "errorReductionPct": 31.4,
+        "maeBaselineBp": 91.5,
+        "maeModelBp": 62.8
+      }
+    },
+    "META": {
+      "since": "2025-08-12",
+      "early": {
+        "n": 319,
+        "directionHitPct": 75.7,
+        "errorReductionPct": 10.4,
+        "maeBaselineBp": 94.5,
+        "maeModelBp": 84.7
+      },
+      "earlyWeekend": {
+        "n": 70,
+        "directionHitPct": 82.1,
+        "errorReductionPct": 1.5,
+        "maeBaselineBp": 94.7,
+        "maeModelBp": 93.3
+      },
+      "preOpen": {
+        "n": 324,
+        "directionHitPct": 90.6,
+        "errorReductionPct": 40.7,
+        "maeBaselineBp": 97,
+        "maeModelBp": 57.6
+      }
+    },
+    "MSFT": {
+      "since": "2026-09-11",
+      "early": {
+        "n": 56,
+        "directionHitPct": 75,
+        "errorReductionPct": 10.9,
+        "maeBaselineBp": 83.8,
+        "maeModelBp": 74.6
+      },
+      "earlyWeekend": {
+        "n": 13,
+        "directionHitPct": 66.7,
+        "errorReductionPct": 19.5,
+        "maeBaselineBp": 110.8,
+        "maeModelBp": 89.1
+      },
+      "preOpen": {
+        "n": 55,
+        "directionHitPct": 89.3,
+        "errorReductionPct": 45.6,
+        "maeBaselineBp": 85.2,
+        "maeModelBp": 46.4
+      }
+    },
+    "MSTR": {
+      "since": "2026-05-01",
+      "early": {
+        "n": 147,
+        "directionHitPct": 77.8,
+        "errorReductionPct": 32.6,
+        "maeBaselineBp": 252,
+        "maeModelBp": 169.9
+      },
+      "earlyWeekend": {
+        "n": 32,
+        "directionHitPct": 80,
+        "errorReductionPct": 40.7,
+        "maeBaselineBp": 346.3,
+        "maeModelBp": 205.4
+      },
+      "preOpen": {
+        "n": 147,
+        "directionHitPct": 93.7,
+        "errorReductionPct": 70.9,
+        "maeBaselineBp": 252,
+        "maeModelBp": 73.4
+      }
+    },
+    "CRCL": {
+      "since": "2026-02-11",
+      "early": {
+        "n": 202,
+        "directionHitPct": 74.1,
+        "errorReductionPct": 29.7,
+        "maeBaselineBp": 253.8,
+        "maeModelBp": 178.5
+      },
+      "earlyWeekend": {
+        "n": 43,
+        "directionHitPct": 80.5,
+        "errorReductionPct": 41.1,
+        "maeBaselineBp": 301.8,
+        "maeModelBp": 177.8
+      },
+      "preOpen": {
+        "n": 201,
+        "directionHitPct": 95.1,
+        "errorReductionPct": 71.1,
+        "maeBaselineBp": 252.8,
+        "maeModelBp": 73.1
+      }
+    },
+    "COIN": {
+      "since": "2026-03-20",
+      "early": {
+        "n": 164,
+        "directionHitPct": 75.4,
+        "errorReductionPct": 26.6,
+        "maeBaselineBp": 212.9,
+        "maeModelBp": 156.2
+      },
+      "earlyWeekend": {
+        "n": 36,
+        "directionHitPct": 66.7,
+        "errorReductionPct": 32.9,
+        "maeBaselineBp": 231.6,
+        "maeModelBp": 155.3
+      },
+      "preOpen": {
+        "n": 171,
+        "directionHitPct": 93,
+        "errorReductionPct": 49.2,
+        "maeBaselineBp": 212.7,
+        "maeModelBp": 108.1
+      }
+    },
+    "HOOD": {
+      "since": "2025-07-03",
+      "early": {
+        "n": 314,
+        "directionHitPct": 69.7,
+        "errorReductionPct": 18,
+        "maeBaselineBp": 191.1,
+        "maeModelBp": 156.6
+      },
+      "earlyWeekend": {
+        "n": 71,
+        "directionHitPct": 75.4,
+        "errorReductionPct": 24.7,
+        "maeBaselineBp": 205.5,
+        "maeModelBp": 154.8
+      },
+      "preOpen": {
+        "n": 318,
+        "directionHitPct": 83.1,
+        "errorReductionPct": 34.1,
+        "maeBaselineBp": 193.7,
+        "maeModelBp": 127.7
+      }
+    },
+    "SPY": {
+      "since": "2026-02-11",
+      "early": {
+        "n": 203,
+        "directionHitPct": 86.6,
+        "errorReductionPct": 9.2,
+        "maeBaselineBp": 46.9,
+        "maeModelBp": 42.6
+      },
+      "earlyWeekend": {
+        "n": 43,
+        "directionHitPct": 84.2,
+        "errorReductionPct": 18.7,
+        "maeBaselineBp": 58.6,
+        "maeModelBp": 47.6
+      },
+      "preOpen": {
+        "n": 201,
+        "directionHitPct": 95.5,
+        "errorReductionPct": 24.1,
+        "maeBaselineBp": 47.1,
+        "maeModelBp": 35.8
+      }
+    },
+    "QQQ": {
+      "since": "2026-05-01",
+      "early": {
+        "n": 147,
+        "directionHitPct": 89.5,
+        "errorReductionPct": 36.8,
+        "maeBaselineBp": 82.8,
+        "maeModelBp": 52.3
+      },
+      "earlyWeekend": {
+        "n": 32,
+        "directionHitPct": 94.7,
+        "errorReductionPct": 38.1,
+        "maeBaselineBp": 97.8,
+        "maeModelBp": 60.5
+      },
+      "preOpen": {
+        "n": 147,
+        "directionHitPct": 98.8,
+        "errorReductionPct": 60.9,
+        "maeBaselineBp": 82.8,
+        "maeModelBp": 32.4
+      }
+    }
+  }
+}

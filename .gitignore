@@ -1,0 +1,17 @@
+# Geheimnisse: niemals committen
+.env
+.env.*
+!.env.example
+
+# Abhängigkeiten und Build
+node_modules/
+.next/
+out/
+dist/
+
+# Lokaler Abruf-Cache (Rohdaten der APIs)
+data/cache/
+data/*.log
+
+.DS_Store
+Thumbs.db
