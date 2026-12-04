@@ -2,9 +2,10 @@ import "server-only";
 import track from "@/data/track-record.json";
 import { STOCKS } from "./config.ts";
 import { getHourlyCandles, getPools, getXStocks } from "./coingecko.ts";
-import { computeForecast, type Confidence, type Forecast } from "./forecast.ts";
-import { marketState, type MarketState } from "./market.ts";
-import { getReference } from "./reference.ts";
+import { computeForecast, type Candle, type Confidence, type Forecast, type Pool, type XStock } from "./forecast.ts";
+import { getLiveHistory, getLiveSession } from "./live.ts";
+import { isTradingDay, marketState, sessionFor, type MarketState } from "./market.ts";
+import { getDailyBars, getReference } from "./reference.ts";
 
 export type { Confidence };
 
@@ -66,4 +67,88 @@ export async function getBoard(now = Date.now()): Promise<Board> {
     }),
   );
   return { generatedAt: now, market, rows, track: track.overall, trackGeneratedAt: track.generatedAt };
+}
+
+// ---------- detail page ----------
+
+export interface StockDetail {
+  generatedAt: number;
+  market: MarketState;
+  ticker: string;
+  name: string;
+  xstock?: XStock;
+  forecast?: Forecast;
+  error?: string;
+  /** Solana pools of the xStock (largest first) with their price gap to the largest pool */
+  pools: (Pool & { deviationPct: number })[];
+  /** hourly candles of the largest pool, oldest first */
+  candles: Candle[];
+  /** official closes of the real stock inside the candle window */
+  closes: { date: string; at: number; close: number }[];
+  /** regular US sessions inside the candle window */
+  sessions: { open: number; close: number }[];
+  track?: (typeof track.perTicker)[keyof typeof track.perTicker];
+  live: ReturnType<typeof getLiveHistory>;
+  /** this closure as recorded hourly by the live recorder */
+  current: { openDate: string; points: { at: number; move: number; confidence: string | null }[] } | null;
+}
+
+export function findStock(ticker: string) {
+  return STOCKS.find((s) => s.ticker === ticker.toUpperCase());
+}
+
+export async function getStockDetail(ticker: string, now = Date.now()): Promise<StockDetail | null> {
+  const stock = findStock(ticker);
+  if (!stock) return null;
+  const market = marketState(now);
+  const detail: StockDetail = {
+    generatedAt: now,
+    market,
+    ticker: stock.ticker,
+    name: stock.name,
+    pools: [],
+    candles: [],
+    closes: [],
+    sessions: [],
+    track: (track.perTicker as Record<string, StockDetail["track"]>)[stock.ticker],
+    live: getLiveHistory(stock.ticker),
+    current: null,
+  };
+
+  const session = getLiveSession(market.nextOpenDate);
+  if (session) {
+    detail.current = {
+      openDate: session.openDate,
+      points: session.snapshots.flatMap((s) => {
+        const r = s.rows[stock.ticker];
+        return r?.movePct != null ? [{ at: Date.parse(s.at), move: r.movePct, confidence: r.confidence ?? null }] : [];
+      }),
+    };
+  }
+
+  try {
+    detail.xstock = (await getXStocks()).get(stock.ticker);
+    if (!detail.xstock) return { ...detail, error: "No xStock with a Solana mint" };
+    const [pools, daily] = await Promise.all([getPools(detail.xstock.mint), getDailyBars(stock.ticker).catch(() => null)]);
+    if (!pools[0]) return { ...detail, error: "No Solana pool with enough liquidity" };
+    detail.pools = pools.slice(0, 5).map((p) => ({ ...p, deviationPct: p.priceUsd / pools[0].priceUsd - 1 }));
+    detail.candles = await getHourlyCandles(pools[0].address);
+
+    const ref = daily?.bars.find((b) => b.date === market.lastCloseDate);
+    detail.forecast = computeForecast(pools, detail.candles, ref ? { close: ref.close, live: daily?.live } : null, market, now);
+
+    const from = (detail.candles[0]?.ts ?? now / 1000) * 1000;
+    detail.closes = (daily?.bars ?? [])
+      .map((b) => ({ date: b.date, at: sessionFor(b.date).close, close: b.close }))
+      .filter((c) => c.at >= from && c.at <= now);
+    for (let t = from; t <= now + 86400_000; t += 86400_000) {
+      const date = new Date(t).toISOString().slice(0, 10);
+      if (!isTradingDay(date)) continue;
+      const s = sessionFor(date);
+      if (s.close >= from && s.open <= now) detail.sessions.push({ open: Math.max(s.open, from), close: Math.min(s.close, now) });
+    }
+  } catch (e) {
+    detail.error = e instanceof Error ? e.message : String(e);
+  }
+  return detail;
 }

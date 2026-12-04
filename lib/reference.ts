@@ -15,7 +15,8 @@ export interface Reference {
   source: string;
 }
 
-function loadDaily(ticker: string) {
+/** Daily bars of the real stock (last month), parsed and cached */
+export function getDailyBars(ticker: string) {
   return memo(`yahoo:${ticker}`, REVALIDATE.reference, async () => {
     const res = await fetch(
       `https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(ticker)}?range=1mo&interval=1d`,
@@ -28,7 +29,7 @@ function loadDaily(ticker: string) {
 
 export async function getReference(ticker: string, closeDate: string): Promise<Reference | null> {
   try {
-    const { bars, live } = await loadDaily(ticker);
+    const { bars, live } = await getDailyBars(ticker);
     const bar = bars.find((b) => b.date === closeDate);
     if (!bar) return null;
     return { close: bar.close, closeDate, live, source: "Yahoo Finance (daily close)" };

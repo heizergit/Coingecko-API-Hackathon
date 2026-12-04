@@ -226,7 +226,13 @@ async function main() {
     generatedAt: result.generatedAt,
     method: "Onchain move of the largest Solana pool from the official close to 03:30 ET (before pre-market) vs. the actual opening gap. Baseline: open = last close.",
     overall: { early: pick(result.overall.predEarly.all), earlyWeekend: pick(result.overall.predEarly.weekend), preOpen: pick(result.overall.predPre.all) },
-    perTicker: Object.fromEntries(Object.entries(perTicker).map(([t, v]) => [t, { since: v.firstCandle, early: pick(v.predEarly.all), earlyWeekend: pick(v.predEarly.weekend), preOpen: pick(v.predPre.all) }])),
+    perTicker: Object.fromEntries(Object.entries(perTicker).map(([t, v]) => [t, {
+      since: v.firstCandle, early: pick(v.predEarly.all), earlyWeekend: pick(v.predEarly.weekend), preOpen: pick(v.predPre.all),
+      // last 12 closures, so every number on the detail page can be checked case by case
+      recent: all.filter((r) => r.ticker === t).slice(-12).reverse().map((r) => ({
+        closeDate: r.from, openDate: r.to, kind: r.kind, early: r.predEarly, preOpen: r.predPre, actual: r.actual, closedVolumeUsd: r.closedVolumeUsd,
+      })),
+    }])),
   };
   writeFileSync(join(ROOT, "data", "track-record.json"), JSON.stringify(track, null, 2));
   console.log("\nGESAMT", JSON.stringify(result.overall, null, 1));

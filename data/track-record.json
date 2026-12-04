@@ -47,7 +47,117 @@
         "errorReductionPct": 70.8,
         "maeBaselineBp": 164.8,
         "maeModelBp": 48.1
-      }
+      },
+      "recent": [
+        {
+          "closeDate": "2026-12-01",
+          "openDate": "2026-12-02",
+          "kind": "overnight",
+          "early": -0.024534373015850708,
+          "preOpen": -0.0152069433716302,
+          "actual": -0.022786698839301622,
+          "closedVolumeUsd": 1577993
+        },
+        {
+          "closeDate": "2026-11-30",
+          "openDate": "2026-12-01",
+          "kind": "overnight",
+          "early": 0.005855424793575814,
+          "preOpen": 0.038911105237550814,
+          "actual": 0.02943290819110378,
+          "closedVolumeUsd": 2187506
+        },
+        {
+          "closeDate": "2026-11-27",
+          "openDate": "2026-11-30",
+          "kind": "weekend",
+          "early": 0.008135326475768645,
+          "preOpen": -0.021131501684396703,
+          "actual": -0.02106450962346007,
+          "closedVolumeUsd": 5106059
+        },
+        {
+          "closeDate": "2026-11-25",
+          "openDate": "2026-11-27",
+          "kind": "weekend",
+          "early": 0.03551432632922236,
+          "preOpen": 0.032756833342917124,
+          "actual": 0.017414539796259954,
+          "closedVolumeUsd": 4565704
+        },
+        {
+          "closeDate": "2026-11-24",
+          "openDate": "2026-11-25",
+          "kind": "overnight",
+          "early": -0.03189075059571467,
+          "preOpen": -0.05971176978651627,
+          "actual": -0.07285369396632657,
+          "closedVolumeUsd": 2647637
+        },
+        {
+          "closeDate": "2026-11-23",
+          "openDate": "2026-11-24",
+          "kind": "overnight",
+          "early": -0.010511896570722823,
+          "preOpen": -0.05687276509366679,
+          "actual": -0.03604966275811783,
+          "closedVolumeUsd": 5705598
+        },
+        {
+          "closeDate": "2026-11-20",
+          "openDate": "2026-11-23",
+          "kind": "weekend",
+          "early": 0.0752695647142041,
+          "preOpen": 0.27098686702475305,
+          "actual": 0.3306778850513461,
+          "closedVolumeUsd": 8724858
+        },
+        {
+          "closeDate": "2026-11-19",
+          "openDate": "2026-11-20",
+          "kind": "overnight",
+          "early": -0.012637896731098608,
+          "preOpen": -0.027104874206422824,
+          "actual": -0.016851565468391394,
+          "closedVolumeUsd": 1736946
+        },
+        {
+          "closeDate": "2026-11-18",
+          "openDate": "2026-11-19",
+          "kind": "overnight",
+          "early": 0.01845577586510805,
+          "preOpen": 0.011530402508806548,
+          "actual": 0.012983514625785286,
+          "closedVolumeUsd": 1227546
+        },
+        {
+          "closeDate": "2026-11-17",
+          "openDate": "2026-11-18",
+          "kind": "overnight",
+          "early": 0.03097318038769936,
+          "preOpen": 0.033801823996914226,
+          "actual": 0.023993281657348264,
+          "closedVolumeUsd": 8533446
+        },
+        {
+          "closeDate": "2026-11-16",
+          "openDate": "2026-11-17",
+          "kind": "overnight",
+          "early": 0.01075789142927519,
+          "preOpen": 0.015565613683879764,
+          "actual": 0.004867391506383711,
+          "closedVolumeUsd": 1620736
+        },
+        {
+          "closeDate": "2026-11-13",
+          "openDate": "2026-11-16",
+          "kind": "weekend",
+          "early": -0.0019676984548583354,
+          "preOpen": -0.03474192984208879,
+          "actual": -0.02351858573846255,
+          "closedVolumeUsd": 14108935
+        }
+      ]
     },
     "TSLA": {
       "since": "2026-02-11",
@@ -71,7 +181,117 @@
         "errorReductionPct": 64.7,
         "maeBaselineBp": 117.7,
         "maeModelBp": 41.5
-      }
+      },
+      "recent": [
+        {
+          "closeDate": "2026-12-01",
+          "openDate": "2026-12-02",
+          "kind": "overnight",
+          "early": -0.015460881487340483,
+          "preOpen": -0.001934694844275775,
+          "actual": -0.010672381073579484,
+          "closedVolumeUsd": 550071
+        },
+        {
+          "closeDate": "2026-11-30",
+          "openDate": "2026-12-01",
+          "kind": "overnight",
+          "early": -0.0002757068989384104,
+          "preOpen": 0.008606795775491394,
+          "actual": 0.009716454951112397,
+          "closedVolumeUsd": 478090
+        },
+        {
+          "closeDate": "2026-11-27",
+          "openDate": "2026-11-30",
+          "kind": "weekend",
+          "early": 0.028466751669127044,
+          "preOpen": 0.03979360112730079,
+          "actual": 0.03754997253417969,
+          "closedVolumeUsd": 2601404
+        },
+        {
+          "closeDate": "2026-11-25",
+          "openDate": "2026-11-27",
+          "kind": "weekend",
+          "early": 0.02210600074655833,
+          "preOpen": 0.027176632944552637,
+          "actual": 0.02946278018064241,
+          "closedVolumeUsd": 1132363
+        },
+        {
+          "closeDate": "2026-11-24",
+          "openDate": "2026-11-25",
+          "kind": "overnight",
+          "early": -0.020318031387142166,
+          "preOpen": -0.03883888111777156,
+          "actual": -0.03680982617165596,
+          "closedVolumeUsd": 1340669
+        },
+        {
+          "closeDate": "2026-11-23",
+          "openDate": "2026-11-24",
+          "kind": "overnight",
+          "early": 0.0022917484730582416,
+          "preOpen": -0.00993472741170276,
+          "actual": -0.004384378350205997,
+          "closedVolumeUsd": 911769
+        },
+        {
+          "closeDate": "2026-11-20",
+          "openDate": "2026-11-23",
+          "kind": "weekend",
+          "early": 0.03931418057884928,
+          "preOpen": 0.052266312081303834,
+          "actual": 0.08362726938190912,
+          "closedVolumeUsd": 4015958
+        },
+        {
+          "closeDate": "2026-11-19",
+          "openDate": "2026-11-20",
+          "kind": "overnight",
+          "early": -0.019429680749650458,
+          "preOpen": -0.0325558680537813,
+          "actual": -0.010630087196922045,
+          "closedVolumeUsd": 1681047
+        },
+        {
+          "closeDate": "2026-11-18",
+          "openDate": "2026-11-19",
+          "kind": "overnight",
+          "early": 0.005426898575381145,
+          "preOpen": 0.01103839150313668,
+          "actual": 0.016131560569463188,
+          "closedVolumeUsd": 388458
+        },
+        {
+          "closeDate": "2026-11-17",
+          "openDate": "2026-11-18",
+          "kind": "overnight",
+          "early": 0.01024475463571739,
+          "preOpen": 0.006772267198222881,
+          "actual": 0.013496106602060909,
+          "closedVolumeUsd": 559378
+        },
+        {
+          "closeDate": "2026-11-16",
+          "openDate": "2026-11-17",
+          "kind": "overnight",
+          "early": -0.003487507051335381,
+          "preOpen": 0.012020726031591433,
+          "actual": 0.006451815110436687,
+          "closedVolumeUsd": 458285
+        },
+        {
+          "closeDate": "2026-11-13",
+          "openDate": "2026-11-16",
+          "kind": "weekend",
+          "early": -0.007135712092075863,
+          "preOpen": -0.006664595962155295,
+          "actual": -0.008251758522449304,
+          "closedVolumeUsd": 1336539
+        }
+      ]
     },
     "GOOGL": {
       "since": "2025-07-19",
@@ -95,7 +315,117 @@
         "errorReductionPct": 37.9,
         "maeBaselineBp": 93.1,
         "maeModelBp": 57.8
-      }
+      },
+      "recent": [
+        {
+          "closeDate": "2026-12-01",
+          "openDate": "2026-12-02",
+          "kind": "overnight",
+          "early": -0.017052612942238365,
+          "preOpen": 0.008786876894598672,
+          "actual": -0.00520033836076117,
+          "closedVolumeUsd": 154754
+        },
+        {
+          "closeDate": "2026-11-30",
+          "openDate": "2026-12-01",
+          "kind": "overnight",
+          "early": -0.009769401729267435,
+          "preOpen": -0.009966011957265875,
+          "actual": 0.000440455621356195,
+          "closedVolumeUsd": 382418
+        },
+        {
+          "closeDate": "2026-11-27",
+          "openDate": "2026-11-30",
+          "kind": "weekend",
+          "early": 0.012864102719909454,
+          "preOpen": 0.010753264367218351,
+          "actual": 0.012729124631835065,
+          "closedVolumeUsd": 594835
+        },
+        {
+          "closeDate": "2026-11-25",
+          "openDate": "2026-11-27",
+          "kind": "weekend",
+          "early": 0.03227660135468646,
+          "preOpen": 0.030059654572127892,
+          "actual": 0.022116471658490067,
+          "closedVolumeUsd": 472703
+        },
+        {
+          "closeDate": "2026-11-24",
+          "openDate": "2026-11-25",
+          "kind": "overnight",
+          "early": -0.011961435448208824,
+          "preOpen": -0.05201704180937883,
+          "actual": -0.04999097760148563,
+          "closedVolumeUsd": 185249
+        },
+        {
+          "closeDate": "2026-11-23",
+          "openDate": "2026-11-24",
+          "kind": "overnight",
+          "early": 0.02294913469709181,
+          "preOpen": -0.019403711523590217,
+          "actual": -0.0017724210889117353,
+          "closedVolumeUsd": 243611
+        },
+        {
+          "closeDate": "2026-11-20",
+          "openDate": "2026-11-23",
+          "kind": "weekend",
+          "early": 0.0438447571656817,
+          "preOpen": 0.062280221931442004,
+          "actual": 0.07158200317657037,
+          "closedVolumeUsd": 521937
+        },
+        {
+          "closeDate": "2026-11-19",
+          "openDate": "2026-11-20",
+          "kind": "overnight",
+          "early": -0.008117481800547721,
+          "preOpen": 0.00302579416044102,
+          "actual": 0.006748317733358489,
+          "closedVolumeUsd": 358944
+        },
+        {
+          "closeDate": "2026-11-18",
+          "openDate": "2026-11-19",
+          "kind": "overnight",
+          "early": 0.011429723041354034,
+          "preOpen": 0.042249167241203534,
+          "actual": 0.041991167147164,
+          "closedVolumeUsd": 167115
+        },
+        {
+          "closeDate": "2026-11-17",
+          "openDate": "2026-11-18",
+          "kind": "overnight",
+          "early": 0.009205768442920759,
+          "preOpen": 0.00016605573987127364,
+          "actual": 0.009100598436393437,
+          "closedVolumeUsd": 118277
+        },
+        {
+          "closeDate": "2026-11-16",
+          "openDate": "2026-11-17",
+          "kind": "overnight",
+          "early": -0.0009570836884246203,
+          "preOpen": -0.003692111206594295,
+          "actual": -0.001127898360503088,
+          "closedVolumeUsd": 63331
+        },
+        {
+          "closeDate": "2026-11-13",
+          "openDate": "2026-11-16",
+          "kind": "weekend",
+          "early": 0.0029991266826334684,
+          "preOpen": 0.012611543349289933,
+          "actual": -0.006626742157357701,
+          "closedVolumeUsd": 538661
+        }
+      ]
     },
     "AAPL": {
       "since": "2025-06-27",
@@ -119,7 +449,117 @@
         "errorReductionPct": 10.3,
         "maeBaselineBp": 53.9,
         "maeModelBp": 48.3
-      }
+      },
+      "recent": [
+        {
+          "closeDate": "2026-12-01",
+          "openDate": "2026-12-02",
+          "kind": "overnight",
+          "early": -0.00015491065346528998,
+          "preOpen": 0.004848702433144503,
+          "actual": 0.002505779995714219,
+          "closedVolumeUsd": 162399
+        },
+        {
+          "closeDate": "2026-11-30",
+          "openDate": "2026-12-01",
+          "kind": "overnight",
+          "early": 0.0059925814339727435,
+          "preOpen": -0.0016281050582283019,
+          "actual": -0.008502852445268383,
+          "closedVolumeUsd": 15784
+        },
+        {
+          "closeDate": "2026-11-27",
+          "openDate": "2026-11-30",
+          "kind": "weekend",
+          "early": 0.007026158504588098,
+          "preOpen": 0.0035925648763399654,
+          "actual": 0.0014223775196429145,
+          "closedVolumeUsd": 152992
+        },
+        {
+          "closeDate": "2026-11-25",
+          "openDate": "2026-11-27",
+          "kind": "weekend",
+          "early": 0.00958313054824389,
+          "preOpen": 0.005599378568400981,
+          "actual": 0.00739638051107816,
+          "closedVolumeUsd": 67924
+        },
+        {
+          "closeDate": "2026-11-24",
+          "openDate": "2026-11-25",
+          "kind": "overnight",
+          "early": -0.005800211433619418,
+          "preOpen": -0.010144636204326929,
+          "actual": -0.0016663267876015908,
+          "closedVolumeUsd": 20554
+        },
+        {
+          "closeDate": "2026-11-23",
+          "openDate": "2026-11-24",
+          "kind": "overnight",
+          "early": 0.004202869874598392,
+          "preOpen": -0.010048585836069823,
+          "actual": -0.0029219349516066417,
+          "closedVolumeUsd": 83268
+        },
+        {
+          "closeDate": "2026-11-20",
+          "openDate": "2026-11-23",
+          "kind": "weekend",
+          "early": 0.005032979273254856,
+          "preOpen": 0.010437150571011689,
+          "actual": 0.015500927126453234,
+          "closedVolumeUsd": 552055
+        },
+        {
+          "closeDate": "2026-11-19",
+          "openDate": "2026-11-20",
+          "kind": "overnight",
+          "early": -0.00277982586986536,
+          "preOpen": -0.0005968158656970424,
+          "actual": 0.010480810262212037,
+          "closedVolumeUsd": 1325656
+        },
+        {
+          "closeDate": "2026-11-18",
+          "openDate": "2026-11-19",
+          "kind": "overnight",
+          "early": 0.005374259970991391,
+          "preOpen": 0.0007974893712043851,
+          "actual": 0.0013051253770646198,
+          "closedVolumeUsd": 33483
+        },
+        {
+          "closeDate": "2026-11-17",
+          "openDate": "2026-11-18",
+          "kind": "overnight",
+          "early": -0.00677245702437268,
+          "preOpen": -0.0012385459845841718,
+          "actual": 0.00008524559968381418,
+          "closedVolumeUsd": 34211
+        },
+        {
+          "closeDate": "2026-11-16",
+          "openDate": "2026-11-17",
+          "kind": "overnight",
+          "early": 0.0074794041556864865,
+          "preOpen": 0.0045527850688653615,
+          "actual": 0.0001416967887684084,
+          "closedVolumeUsd": 27708
+        },
+        {
+          "closeDate": "2026-11-13",
+          "openDate": "2026-11-16",
+          "kind": "weekend",
+          "early": 0.00023172564996487566,
+          "preOpen": -0.003061591464229796,
+          "actual": 0.002413944187444894,
+          "closedVolumeUsd": 143648
+        }
+      ]
     },
     "AMZN": {
       "since": "2025-07-01",
@@ -143,7 +583,117 @@
         "errorReductionPct": 31.4,
         "maeBaselineBp": 91.5,
         "maeModelBp": 62.8
-      }
+      },
+      "recent": [
+        {
+          "closeDate": "2026-12-01",
+          "openDate": "2026-12-02",
+          "kind": "overnight",
+          "early": -0.004600844256275272,
+          "preOpen": 0.012894181933310822,
+          "actual": 0.00941024503702792,
+          "closedVolumeUsd": 515545
+        },
+        {
+          "closeDate": "2026-11-30",
+          "openDate": "2026-12-01",
+          "kind": "overnight",
+          "early": 0.03587633677074198,
+          "preOpen": 0.039094178094502,
+          "actual": -0.01754654656213117,
+          "closedVolumeUsd": 263008
+        },
+        {
+          "closeDate": "2026-11-27",
+          "openDate": "2026-11-30",
+          "kind": "weekend",
+          "early": 0.0008391384736026186,
+          "preOpen": -0.008683502177277869,
+          "actual": 0.010113361300174706,
+          "closedVolumeUsd": 159789
+        },
+        {
+          "closeDate": "2026-11-25",
+          "openDate": "2026-11-27",
+          "kind": "weekend",
+          "early": 0.032987298712331636,
+          "preOpen": 0.032753216661645546,
+          "actual": 0.024628746278473335,
+          "closedVolumeUsd": 149796
+        },
+        {
+          "closeDate": "2026-11-24",
+          "openDate": "2026-11-25",
+          "kind": "overnight",
+          "early": -0.02156701791088289,
+          "preOpen": -0.03619648681186627,
+          "actual": -0.03630737899672298,
+          "closedVolumeUsd": 77159
+        },
+        {
+          "closeDate": "2026-11-23",
+          "openDate": "2026-11-24",
+          "kind": "overnight",
+          "early": -0.015380519975148776,
+          "preOpen": -0.031047697021727494,
+          "actual": -0.012138322216704966,
+          "closedVolumeUsd": 87935
+        },
+        {
+          "closeDate": "2026-11-20",
+          "openDate": "2026-11-23",
+          "kind": "weekend",
+          "early": 0.0736894943555726,
+          "preOpen": 0.07901756640344981,
+          "actual": 0.05445264582522946,
+          "closedVolumeUsd": 370625
+        },
+        {
+          "closeDate": "2026-11-19",
+          "openDate": "2026-11-20",
+          "kind": "overnight",
+          "early": -0.011054391608419367,
+          "preOpen": -0.0035894941948969583,
+          "actual": -0.015114424616114341,
+          "closedVolumeUsd": 51473
+        },
+        {
+          "closeDate": "2026-11-18",
+          "openDate": "2026-11-19",
+          "kind": "overnight",
+          "early": 0.026114282874241113,
+          "preOpen": 0.030717158403471334,
+          "actual": 0.01800256778974041,
+          "closedVolumeUsd": 100768
+        },
+        {
+          "closeDate": "2026-11-17",
+          "openDate": "2026-11-18",
+          "kind": "overnight",
+          "early": -0.005233662109117021,
+          "preOpen": -0.015299316482346947,
+          "actual": 0.007444968013878395,
+          "closedVolumeUsd": 80677
+        },
+        {
+          "closeDate": "2026-11-16",
+          "openDate": "2026-11-17",
+          "kind": "overnight",
+          "early": 0.019561220177578997,
+          "preOpen": 0.0405832592693125,
+          "actual": -0.0007759930437681861,
+          "closedVolumeUsd": 94268
+        },
+        {
+          "closeDate": "2026-11-13",
+          "openDate": "2026-11-16",
+          "kind": "weekend",
+          "early": -0.0499345852390104,
+          "preOpen": -0.05572970699521029,
+          "actual": -0.01597543578759919,
+          "closedVolumeUsd": 122094
+        }
+      ]
     },
     "META": {
       "since": "2025-08-12",
@@ -167,7 +717,117 @@
         "errorReductionPct": 40.7,
         "maeBaselineBp": 97,
         "maeModelBp": 57.6
-      }
+      },
+      "recent": [
+        {
+          "closeDate": "2026-12-01",
+          "openDate": "2026-12-02",
+          "kind": "overnight",
+          "early": -0.006340079215566008,
+          "preOpen": 0.00529132661167786,
+          "actual": 0.005046560302326419,
+          "closedVolumeUsd": 195744
+        },
+        {
+          "closeDate": "2026-11-30",
+          "openDate": "2026-12-01",
+          "kind": "overnight",
+          "early": 0.00363779865477154,
+          "preOpen": 0.008319731567462574,
+          "actual": 0.0005998782900327182,
+          "closedVolumeUsd": 131604
+        },
+        {
+          "closeDate": "2026-11-27",
+          "openDate": "2026-11-30",
+          "kind": "weekend",
+          "early": 0.014552304012273032,
+          "preOpen": 0.00792757390845944,
+          "actual": 0.0029731541781026216,
+          "closedVolumeUsd": 271577
+        },
+        {
+          "closeDate": "2026-11-25",
+          "openDate": "2026-11-27",
+          "kind": "weekend",
+          "early": 0.023261738957062406,
+          "preOpen": 0.030099331421266085,
+          "actual": 0.030333338070248628,
+          "closedVolumeUsd": 259849
+        },
+        {
+          "closeDate": "2026-11-24",
+          "openDate": "2026-11-25",
+          "kind": "overnight",
+          "early": -0.015678052404290876,
+          "preOpen": -0.016270740527589922,
+          "actual": -0.024549829251198085,
+          "closedVolumeUsd": 113498
+        },
+        {
+          "closeDate": "2026-11-23",
+          "openDate": "2026-11-24",
+          "kind": "overnight",
+          "early": 0.011118292308596844,
+          "preOpen": -0.021977584709934828,
+          "actual": -0.013554176567687426,
+          "closedVolumeUsd": 168005
+        },
+        {
+          "closeDate": "2026-11-20",
+          "openDate": "2026-11-23",
+          "kind": "weekend",
+          "early": 0.030109057489843938,
+          "preOpen": 0.05379885894601677,
+          "actual": 0.0550601639843622,
+          "closedVolumeUsd": 267003
+        },
+        {
+          "closeDate": "2026-11-19",
+          "openDate": "2026-11-20",
+          "kind": "overnight",
+          "early": -0.020474729799878966,
+          "preOpen": -0.03591114632393799,
+          "actual": -0.02064673805554773,
+          "closedVolumeUsd": 365055
+        },
+        {
+          "closeDate": "2026-11-18",
+          "openDate": "2026-11-19",
+          "kind": "overnight",
+          "early": 0.008628977555171113,
+          "preOpen": 0.006691368306068313,
+          "actual": 0.0134332200852183,
+          "closedVolumeUsd": 99105
+        },
+        {
+          "closeDate": "2026-11-17",
+          "openDate": "2026-11-18",
+          "kind": "overnight",
+          "early": 0.005102908394608585,
+          "preOpen": -0.0019126268127205304,
+          "actual": 0.0020036360530617525,
+          "closedVolumeUsd": 103198
+        },
+        {
+          "closeDate": "2026-11-16",
+          "openDate": "2026-11-17",
+          "kind": "overnight",
+          "early": -0.00018634542315476565,
+          "preOpen": -0.0036526035980174454,
+          "actual": -0.0035119989562608644,
+          "closedVolumeUsd": 89443
+        },
+        {
+          "closeDate": "2026-11-13",
+          "openDate": "2026-11-16",
+          "kind": "weekend",
+          "early": -0.01557480762400587,
+          "preOpen": -0.005088493071614075,
+          "actual": -0.002633674258561536,
+          "closedVolumeUsd": 354457
+        }
+      ]
     },
     "MSFT": {
       "since": "2026-09-11",
@@ -191,7 +851,117 @@
         "errorReductionPct": 45.6,
         "maeBaselineBp": 85.2,
         "maeModelBp": 46.4
-      }
+      },
+      "recent": [
+        {
+          "closeDate": "2026-12-01",
+          "openDate": "2026-12-02",
+          "kind": "overnight",
+          "early": 0.0022977171730214074,
+          "preOpen": 0.010785413944601752,
+          "actual": 0.001030624575694583,
+          "closedVolumeUsd": 14310
+        },
+        {
+          "closeDate": "2026-11-30",
+          "openDate": "2026-12-01",
+          "kind": "overnight",
+          "early": -0.0024272559004512306,
+          "preOpen": -0.005514995595760186,
+          "actual": -0.005952430914205609,
+          "closedVolumeUsd": 32803
+        },
+        {
+          "closeDate": "2026-11-27",
+          "openDate": "2026-11-30",
+          "kind": "weekend",
+          "early": 0.008911195672208772,
+          "preOpen": 0.004002327227855984,
+          "actual": 0.002333354737227733,
+          "closedVolumeUsd": 63508
+        },
+        {
+          "closeDate": "2026-11-25",
+          "openDate": "2026-11-27",
+          "kind": "weekend",
+          "early": 0.017094568457690196,
+          "preOpen": 0.017587969701909678,
+          "actual": 0.020064125970644442,
+          "closedVolumeUsd": 82015
+        },
+        {
+          "closeDate": "2026-11-24",
+          "openDate": "2026-11-25",
+          "kind": "overnight",
+          "early": -0.015094911473202188,
+          "preOpen": -0.02482239769997141,
+          "actual": -0.02197003565438249,
+          "closedVolumeUsd": 111401
+        },
+        {
+          "closeDate": "2026-11-23",
+          "openDate": "2026-11-24",
+          "kind": "overnight",
+          "early": 0.011114461148787669,
+          "preOpen": -0.008178855678497854,
+          "actual": -0.004812172826776595,
+          "closedVolumeUsd": 84748
+        },
+        {
+          "closeDate": "2026-11-20",
+          "openDate": "2026-11-23",
+          "kind": "weekend",
+          "early": 0.033449135482611414,
+          "preOpen": 0.0452779873981779,
+          "actual": 0.044456387834009625,
+          "closedVolumeUsd": 466250
+        },
+        {
+          "closeDate": "2026-11-19",
+          "openDate": "2026-11-20",
+          "kind": "overnight",
+          "early": -0.014380248986463617,
+          "preOpen": -0.021609512361015937,
+          "actual": -0.009151109111582678,
+          "closedVolumeUsd": 77887
+        },
+        {
+          "closeDate": "2026-11-18",
+          "openDate": "2026-11-19",
+          "kind": "overnight",
+          "early": 0.01518679792282951,
+          "preOpen": 0.019725489862213896,
+          "actual": 0.02205432187653833,
+          "closedVolumeUsd": 68552
+        },
+        {
+          "closeDate": "2026-11-17",
+          "openDate": "2026-11-18",
+          "kind": "overnight",
+          "early": 0.006744279840060319,
+          "preOpen": 0.004967655455367481,
+          "actual": -0.0014617380069725794,
+          "closedVolumeUsd": 159955
+        },
+        {
+          "closeDate": "2026-11-16",
+          "openDate": "2026-11-17",
+          "kind": "overnight",
+          "early": -0.0002174558428239548,
+          "preOpen": -0.010315427262872712,
+          "actual": -0.0066024111944881225,
+          "closedVolumeUsd": 308126
+        },
+        {
+          "closeDate": "2026-11-13",
+          "openDate": "2026-11-16",
+          "kind": "weekend",
+          "early": -0.0014436993806229426,
+          "preOpen": 0.0017413226278542027,
+          "actual": 0.0023097311624384886,
+          "closedVolumeUsd": 300562
+        }
+      ]
     },
     "MSTR": {
       "since": "2026-05-01",
@@ -215,7 +985,117 @@
         "errorReductionPct": 70.9,
         "maeBaselineBp": 252,
         "maeModelBp": 73.4
-      }
+      },
+      "recent": [
+        {
+          "closeDate": "2026-12-01",
+          "openDate": "2026-12-02",
+          "kind": "overnight",
+          "early": -0.01637185383745776,
+          "preOpen": -0.014996026184185385,
+          "actual": -0.020611337964757337,
+          "closedVolumeUsd": 166675
+        },
+        {
+          "closeDate": "2026-11-30",
+          "openDate": "2026-12-01",
+          "kind": "overnight",
+          "early": 0.06396886244167033,
+          "preOpen": 0.07801951832035114,
+          "actual": 0.06926454174050689,
+          "closedVolumeUsd": 265482
+        },
+        {
+          "closeDate": "2026-11-27",
+          "openDate": "2026-11-30",
+          "kind": "weekend",
+          "early": 0.0004246215313512547,
+          "preOpen": -0.031069713961458745,
+          "actual": -0.0458221681856128,
+          "closedVolumeUsd": 675966
+        },
+        {
+          "closeDate": "2026-11-25",
+          "openDate": "2026-11-27",
+          "kind": "weekend",
+          "early": 0.055698000547891535,
+          "preOpen": 0.05654081010051781,
+          "actual": 0.05627813971390916,
+          "closedVolumeUsd": 358592
+        },
+        {
+          "closeDate": "2026-11-24",
+          "openDate": "2026-11-25",
+          "kind": "overnight",
+          "early": -0.02454081017429044,
+          "preOpen": -0.04446658446951868,
+          "actual": -0.04203742112111464,
+          "closedVolumeUsd": 44121
+        },
+        {
+          "closeDate": "2026-11-23",
+          "openDate": "2026-11-24",
+          "kind": "overnight",
+          "early": -0.021904141273945243,
+          "preOpen": -0.0341503540850806,
+          "actual": -0.025592459988843408,
+          "closedVolumeUsd": 156052
+        },
+        {
+          "closeDate": "2026-11-20",
+          "openDate": "2026-11-23",
+          "kind": "weekend",
+          "early": 0.08476055036012764,
+          "preOpen": 0.14199048874701914,
+          "actual": 0.17107965342545084,
+          "closedVolumeUsd": 685227
+        },
+        {
+          "closeDate": "2026-11-19",
+          "openDate": "2026-11-20",
+          "kind": "overnight",
+          "early": -0.008981368986681892,
+          "preOpen": -0.021790595073162944,
+          "actual": 0.002089867768672704,
+          "closedVolumeUsd": 99590
+        },
+        {
+          "closeDate": "2026-11-18",
+          "openDate": "2026-11-19",
+          "kind": "overnight",
+          "early": 0.028054981928367972,
+          "preOpen": 0.0438896543195586,
+          "actual": 0.031000919632623303,
+          "closedVolumeUsd": 105593
+        },
+        {
+          "closeDate": "2026-11-17",
+          "openDate": "2026-11-18",
+          "kind": "overnight",
+          "early": 0.02753296591260046,
+          "preOpen": -0.0074354992217605664,
+          "actual": -0.015336822351643464,
+          "closedVolumeUsd": 185983
+        },
+        {
+          "closeDate": "2026-11-16",
+          "openDate": "2026-11-17",
+          "kind": "overnight",
+          "early": -0.004492423988844529,
+          "preOpen": 0.0005444411982951092,
+          "actual": -0.0024264777536834314,
+          "closedVolumeUsd": 222384
+        },
+        {
+          "closeDate": "2026-11-13",
+          "openDate": "2026-11-16",
+          "kind": "weekend",
+          "early": -0.07252195233687131,
+          "preOpen": -0.07840906933341052,
+          "actual": -0.07059670927175099,
+          "closedVolumeUsd": 3524513
+        }
+      ]
     },
     "CRCL": {
       "since": "2026-02-11",
@@ -239,7 +1119,117 @@
         "errorReductionPct": 71.1,
         "maeBaselineBp": 252.8,
         "maeModelBp": 73.1
-      }
+      },
+      "recent": [
+        {
+          "closeDate": "2026-12-01",
+          "openDate": "2026-12-02",
+          "kind": "overnight",
+          "early": -0.020139395204479937,
+          "preOpen": -0.02473418462096011,
+          "actual": -0.02645398548427591,
+          "closedVolumeUsd": 954436
+        },
+        {
+          "closeDate": "2026-11-30",
+          "openDate": "2026-12-01",
+          "kind": "overnight",
+          "early": 0.04710974543758262,
+          "preOpen": 0.06345999514180378,
+          "actual": 0.042606027679475744,
+          "closedVolumeUsd": 729935
+        },
+        {
+          "closeDate": "2026-11-27",
+          "openDate": "2026-11-30",
+          "kind": "weekend",
+          "early": 0.012472993636071683,
+          "preOpen": -0.0056571157414978535,
+          "actual": -0.019273701466704263,
+          "closedVolumeUsd": 1678297
+        },
+        {
+          "closeDate": "2026-11-25",
+          "openDate": "2026-11-27",
+          "kind": "weekend",
+          "early": 0.0431847299272603,
+          "preOpen": 0.05520878469149193,
+          "actual": 0.04132999612524135,
+          "closedVolumeUsd": 1292868
+        },
+        {
+          "closeDate": "2026-11-24",
+          "openDate": "2026-11-25",
+          "kind": "overnight",
+          "early": -0.023078074757018507,
+          "preOpen": -0.04717866638417145,
+          "actual": -0.03415760742705232,
+          "closedVolumeUsd": 1773135
+        },
+        {
+          "closeDate": "2026-11-23",
+          "openDate": "2026-11-24",
+          "kind": "overnight",
+          "early": -0.016552923712584877,
+          "preOpen": -0.032704346108511695,
+          "actual": -0.025516193404705012,
+          "closedVolumeUsd": 979627
+        },
+        {
+          "closeDate": "2026-11-20",
+          "openDate": "2026-11-23",
+          "kind": "weekend",
+          "early": 0.06162288119581216,
+          "preOpen": 0.12270486993235807,
+          "actual": 0.15175759111534415,
+          "closedVolumeUsd": 5226616
+        },
+        {
+          "closeDate": "2026-11-19",
+          "openDate": "2026-11-20",
+          "kind": "overnight",
+          "early": -0.01603088798570662,
+          "preOpen": -0.021233149635025206,
+          "actual": -0.009734021929802994,
+          "closedVolumeUsd": 1051408
+        },
+        {
+          "closeDate": "2026-11-18",
+          "openDate": "2026-11-19",
+          "kind": "overnight",
+          "early": 0.030074056167327612,
+          "preOpen": 0.035352734678546494,
+          "actual": 0.04070527317661088,
+          "closedVolumeUsd": 554952
+        },
+        {
+          "closeDate": "2026-11-17",
+          "openDate": "2026-11-18",
+          "kind": "overnight",
+          "early": 0.03389956336981714,
+          "preOpen": 0.009262126507461721,
+          "actual": 0.008877916911384398,
+          "closedVolumeUsd": 940286
+        },
+        {
+          "closeDate": "2026-11-16",
+          "openDate": "2026-11-17",
+          "kind": "overnight",
+          "early": -0.00761167860508849,
+          "preOpen": -0.010844490457987965,
+          "actual": -0.006418087368409542,
+          "closedVolumeUsd": 794521
+        },
+        {
+          "closeDate": "2026-11-13",
+          "openDate": "2026-11-16",
+          "kind": "weekend",
+          "early": -0.06522951852006209,
+          "preOpen": -0.08329513084037143,
+          "actual": -0.07282962280433358,
+          "closedVolumeUsd": 5139498
+        }
+      ]
     },
     "COIN": {
       "since": "2026-03-20",
@@ -263,7 +1253,117 @@
         "errorReductionPct": 49.2,
         "maeBaselineBp": 212.7,
         "maeModelBp": 108.1
-      }
+      },
+      "recent": [
+        {
+          "closeDate": "2026-12-01",
+          "openDate": "2026-12-02",
+          "kind": "overnight",
+          "early": -0.009408565623264864,
+          "preOpen": -0.012511812772611042,
+          "actual": -0.018614776478713013,
+          "closedVolumeUsd": 57252
+        },
+        {
+          "closeDate": "2026-11-30",
+          "openDate": "2026-12-01",
+          "kind": "overnight",
+          "early": 0.03545943076971225,
+          "preOpen": 0.06587644176036411,
+          "actual": 0.06775087131192103,
+          "closedVolumeUsd": 89047
+        },
+        {
+          "closeDate": "2026-11-27",
+          "openDate": "2026-11-30",
+          "kind": "weekend",
+          "early": -0.009620259805270703,
+          "preOpen": -0.023590709602851923,
+          "actual": -0.009716002490957387,
+          "closedVolumeUsd": 171629
+        },
+        {
+          "closeDate": "2026-11-25",
+          "openDate": "2026-11-27",
+          "kind": "weekend",
+          "early": 0.028749636737814832,
+          "preOpen": 0.0324905291589197,
+          "actual": 0.046374831295640684,
+          "closedVolumeUsd": 167457
+        },
+        {
+          "closeDate": "2026-11-24",
+          "openDate": "2026-11-25",
+          "kind": "overnight",
+          "early": -0.024904254676557436,
+          "preOpen": -0.024385115925910972,
+          "actual": -0.04132873268785253,
+          "closedVolumeUsd": 5436
+        },
+        {
+          "closeDate": "2026-11-23",
+          "openDate": "2026-11-24",
+          "kind": "overnight",
+          "early": -0.004619314633135696,
+          "preOpen": -0.03867468285893594,
+          "actual": -0.014524745806077322,
+          "closedVolumeUsd": 9768
+        },
+        {
+          "closeDate": "2026-11-20",
+          "openDate": "2026-11-23",
+          "kind": "weekend",
+          "early": 0.04893332172642317,
+          "preOpen": 0.07886012603217685,
+          "actual": 0.07443362015327315,
+          "closedVolumeUsd": 49373
+        },
+        {
+          "closeDate": "2026-11-19",
+          "openDate": "2026-11-20",
+          "kind": "overnight",
+          "early": -0.024418097400059402,
+          "preOpen": -0.019600566189470592,
+          "actual": -0.01827873099072319,
+          "closedVolumeUsd": 14243
+        },
+        {
+          "closeDate": "2026-11-18",
+          "openDate": "2026-11-19",
+          "kind": "overnight",
+          "early": 0.027850816934275047,
+          "preOpen": 0.0434011903148559,
+          "actual": 0.0355623946177388,
+          "closedVolumeUsd": 37258
+        },
+        {
+          "closeDate": "2026-11-17",
+          "openDate": "2026-11-18",
+          "kind": "overnight",
+          "early": 0.01510641640831345,
+          "preOpen": 0.01596430540768834,
+          "actual": 0.001564947925832172,
+          "closedVolumeUsd": 93632
+        },
+        {
+          "closeDate": "2026-11-16",
+          "openDate": "2026-11-17",
+          "kind": "overnight",
+          "early": 0.00522285982989823,
+          "preOpen": 0.004479632525939747,
+          "actual": -0.013267660100786394,
+          "closedVolumeUsd": 59333
+        },
+        {
+          "closeDate": "2026-11-13",
+          "openDate": "2026-11-16",
+          "kind": "weekend",
+          "early": -0.057879282619791694,
+          "preOpen": -0.08243260168070976,
+          "actual": -0.0653349304159182,
+          "closedVolumeUsd": 95889
+        }
+      ]
     },
     "HOOD": {
       "since": "2025-07-03",
@@ -287,7 +1387,117 @@
         "errorReductionPct": 34.1,
         "maeBaselineBp": 193.7,
         "maeModelBp": 127.7
-      }
+      },
+      "recent": [
+        {
+          "closeDate": "2026-12-01",
+          "openDate": "2026-12-02",
+          "kind": "overnight",
+          "early": -0.020661963618513357,
+          "preOpen": -0.0016291411047628657,
+          "actual": -0.015170021926112609,
+          "closedVolumeUsd": 27945
+        },
+        {
+          "closeDate": "2026-11-30",
+          "openDate": "2026-12-01",
+          "kind": "overnight",
+          "early": 0.05824365913116236,
+          "preOpen": 0.09891483962741354,
+          "actual": 0.05929881337648335,
+          "closedVolumeUsd": 113853
+        },
+        {
+          "closeDate": "2026-11-27",
+          "openDate": "2026-11-30",
+          "kind": "weekend",
+          "early": 0.007349933718426627,
+          "preOpen": -0.013419489532924711,
+          "actual": -0.0019875516854425124,
+          "closedVolumeUsd": 70145
+        },
+        {
+          "closeDate": "2026-11-25",
+          "openDate": "2026-11-27",
+          "kind": "weekend",
+          "early": 0.05898555225921087,
+          "preOpen": 0.07795140209452556,
+          "actual": 0.049255061172017944,
+          "closedVolumeUsd": 90703
+        },
+        {
+          "closeDate": "2026-11-24",
+          "openDate": "2026-11-25",
+          "kind": "overnight",
+          "early": -0.041857753162850564,
+          "preOpen": -0.05753777356528689,
+          "actual": -0.04935265199026084,
+          "closedVolumeUsd": 18594
+        },
+        {
+          "closeDate": "2026-11-23",
+          "openDate": "2026-11-24",
+          "kind": "overnight",
+          "early": -0.00648572372075773,
+          "preOpen": -0.05381867272248586,
+          "actual": -0.02434316940460035,
+          "closedVolumeUsd": 13863
+        },
+        {
+          "closeDate": "2026-11-20",
+          "openDate": "2026-11-23",
+          "kind": "weekend",
+          "early": 0.05597723941296495,
+          "preOpen": 0.08925594245135615,
+          "actual": 0.12916195939841546,
+          "closedVolumeUsd": 44956
+        },
+        {
+          "closeDate": "2026-11-19",
+          "openDate": "2026-11-20",
+          "kind": "overnight",
+          "early": -0.021047893479439694,
+          "preOpen": -0.01678842612606557,
+          "actual": -0.010488000068458958,
+          "closedVolumeUsd": 7260
+        },
+        {
+          "closeDate": "2026-11-18",
+          "openDate": "2026-11-19",
+          "kind": "overnight",
+          "early": 0.01811455832101494,
+          "preOpen": 0.04825519963077607,
+          "actual": 0.05219026609678745,
+          "closedVolumeUsd": 47949
+        },
+        {
+          "closeDate": "2026-11-17",
+          "openDate": "2026-11-18",
+          "kind": "overnight",
+          "early": 0.024715492706025133,
+          "preOpen": 0.013217775115928587,
+          "actual": -0.0020234048953386985,
+          "closedVolumeUsd": 9182
+        },
+        {
+          "closeDate": "2026-11-16",
+          "openDate": "2026-11-17",
+          "kind": "overnight",
+          "early": -0.006733717982867482,
+          "preOpen": -0.012303742286890573,
+          "actual": -0.004787694038188017,
+          "closedVolumeUsd": 45672
+        },
+        {
+          "closeDate": "2026-11-13",
+          "openDate": "2026-11-16",
+          "kind": "weekend",
+          "early": -0.03597977071442293,
+          "preOpen": -0.05127260132202016,
+          "actual": -0.050346752353147894,
+          "closedVolumeUsd": 35288
+        }
+      ]
     },
     "SPY": {
       "since": "2026-02-11",
@@ -311,7 +1521,117 @@
         "errorReductionPct": 24.1,
         "maeBaselineBp": 47.1,
         "maeModelBp": 35.8
-      }
+      },
+      "recent": [
+        {
+          "closeDate": "2026-12-01",
+          "openDate": "2026-12-02",
+          "kind": "overnight",
+          "early": -0.00364730140166869,
+          "preOpen": 0.006234672773456795,
+          "actual": -0.00148836425695964,
+          "closedVolumeUsd": 271117
+        },
+        {
+          "closeDate": "2026-11-30",
+          "openDate": "2026-12-01",
+          "kind": "overnight",
+          "early": 0.004543624859279172,
+          "preOpen": 0.009347598394980672,
+          "actual": 0.003547504068274865,
+          "closedVolumeUsd": 261771
+        },
+        {
+          "closeDate": "2026-11-27",
+          "openDate": "2026-11-30",
+          "kind": "weekend",
+          "early": 0.013305092380794248,
+          "preOpen": 0.0073418318864282295,
+          "actual": 0.0048193235532831835,
+          "closedVolumeUsd": 694305
+        },
+        {
+          "closeDate": "2026-11-25",
+          "openDate": "2026-11-27",
+          "kind": "weekend",
+          "early": 0.014433078445455605,
+          "preOpen": 0.018236047615318718,
+          "actual": 0.012780763204292,
+          "closedVolumeUsd": 323769
+        },
+        {
+          "closeDate": "2026-11-24",
+          "openDate": "2026-11-25",
+          "kind": "overnight",
+          "early": -0.010325993157236812,
+          "preOpen": -0.017131474973716254,
+          "actual": -0.021675639910424982,
+          "closedVolumeUsd": 220814
+        },
+        {
+          "closeDate": "2026-11-23",
+          "openDate": "2026-11-24",
+          "kind": "overnight",
+          "early": 0.0013414189240130714,
+          "preOpen": -0.01608682923157645,
+          "actual": -0.009885162234676503,
+          "closedVolumeUsd": 326396
+        },
+        {
+          "closeDate": "2026-11-20",
+          "openDate": "2026-11-23",
+          "kind": "weekend",
+          "early": 0.027366127128799045,
+          "preOpen": 0.043274830622208604,
+          "actual": 0.05004279389023769,
+          "closedVolumeUsd": 991172
+        },
+        {
+          "closeDate": "2026-11-19",
+          "openDate": "2026-11-20",
+          "kind": "overnight",
+          "early": -0.0066284588063103556,
+          "preOpen": -0.015179573580251127,
+          "actual": -0.003226839474136045,
+          "closedVolumeUsd": 360786
+        },
+        {
+          "closeDate": "2026-11-18",
+          "openDate": "2026-11-19",
+          "kind": "overnight",
+          "early": 0.009449117755806258,
+          "preOpen": 0.006849865642373887,
+          "actual": 0.00994249471960651,
+          "closedVolumeUsd": 140758
+        },
+        {
+          "closeDate": "2026-11-17",
+          "openDate": "2026-11-18",
+          "kind": "overnight",
+          "early": 0.015098975366312661,
+          "preOpen": 0.01241621796309067,
+          "actual": 0.0012697185744652284,
+          "closedVolumeUsd": 376405
+        },
+        {
+          "closeDate": "2026-11-16",
+          "openDate": "2026-11-17",
+          "kind": "overnight",
+          "early": 0.0022667722443181493,
+          "preOpen": 0.006347899304256055,
+          "actual": -0.0021082472232695215,
+          "closedVolumeUsd": 121108
+        },
+        {
+          "closeDate": "2026-11-13",
+          "openDate": "2026-11-16",
+          "kind": "weekend",
+          "early": -0.0030668709913391767,
+          "preOpen": -0.0063419242263249576,
+          "actual": -0.006243649672101004,
+          "closedVolumeUsd": 679913
+        }
+      ]
     },
     "QQQ": {
       "since": "2026-05-01",
@@ -335,7 +1655,117 @@
         "errorReductionPct": 60.9,
         "maeBaselineBp": 82.8,
         "maeModelBp": 32.4
-      }
+      },
+      "recent": [
+        {
+          "closeDate": "2026-12-01",
+          "openDate": "2026-12-02",
+          "kind": "overnight",
+          "early": -0.014469114684351192,
+          "preOpen": -0.009965351813589929,
+          "actual": -0.0067909251005972004,
+          "closedVolumeUsd": 222495
+        },
+        {
+          "closeDate": "2026-11-30",
+          "openDate": "2026-12-01",
+          "kind": "overnight",
+          "early": 0.002811321705420422,
+          "preOpen": 0.006898642006095246,
+          "actual": 0.004907665955988572,
+          "closedVolumeUsd": 368967
+        },
+        {
+          "closeDate": "2026-11-27",
+          "openDate": "2026-11-30",
+          "kind": "weekend",
+          "early": 0.010389042323994513,
+          "preOpen": 0.006343018425474023,
+          "actual": 0.007373366510966761,
+          "closedVolumeUsd": 1250969
+        },
+        {
+          "closeDate": "2026-11-25",
+          "openDate": "2026-11-27",
+          "kind": "weekend",
+          "early": 0.021616220041310807,
+          "preOpen": 0.020414050122791405,
+          "actual": 0.01859823350142964,
+          "closedVolumeUsd": 947267
+        },
+        {
+          "closeDate": "2026-11-24",
+          "openDate": "2026-11-25",
+          "kind": "overnight",
+          "early": -0.016631628003604182,
+          "preOpen": -0.028513075100463525,
+          "actual": -0.03291020342183315,
+          "closedVolumeUsd": 437229
+        },
+        {
+          "closeDate": "2026-11-23",
+          "openDate": "2026-11-24",
+          "kind": "overnight",
+          "early": -0.00400521739673676,
+          "preOpen": -0.022679209191368566,
+          "actual": -0.01688102049824136,
+          "closedVolumeUsd": 521792
+        },
+        {
+          "closeDate": "2026-11-20",
+          "openDate": "2026-11-23",
+          "kind": "weekend",
+          "early": 0.0365640555371749,
+          "preOpen": 0.06608640479624084,
+          "actual": 0.07811647186810511,
+          "closedVolumeUsd": 1747722
+        },
+        {
+          "closeDate": "2026-11-19",
+          "openDate": "2026-11-20",
+          "kind": "overnight",
+          "early": -0.014144863118841666,
+          "preOpen": -0.02189566115301611,
+          "actual": -0.009611731649308952,
+          "closedVolumeUsd": 543286
+        },
+        {
+          "closeDate": "2026-11-18",
+          "openDate": "2026-11-19",
+          "kind": "overnight",
+          "early": 0.017269013354898943,
+          "preOpen": 0.01637641544363322,
+          "actual": 0.01755851604732883,
+          "closedVolumeUsd": 352258
+        },
+        {
+          "closeDate": "2026-11-17",
+          "openDate": "2026-11-18",
+          "kind": "overnight",
+          "early": 0.013655210676285057,
+          "preOpen": 0.010463985539279852,
+          "actual": 0.006210544202803092,
+          "closedVolumeUsd": 650696
+        },
+        {
+          "closeDate": "2026-11-16",
+          "openDate": "2026-11-17",
+          "kind": "overnight",
+          "early": 0.0018589513317899264,
+          "preOpen": 0.006448025914512101,
+          "actual": 0.001964469653145118,
+          "closedVolumeUsd": 308089
+        },
+        {
+          "closeDate": "2026-11-13",
+          "openDate": "2026-11-16",
+          "kind": "weekend",
+          "early": -0.00959745541806667,
+          "preOpen": -0.01754579174043347,
+          "actual": -0.013016865125854205,
+          "closedVolumeUsd": 1043861
+        }
+      ]
     }
   }
 }

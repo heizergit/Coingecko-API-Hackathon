@@ -1,5 +1,9 @@
+import Link from "next/link";
+import { Footer } from "@/components/Footer";
 import { AutoRefresh, Countdown } from "@/components/LiveClient";
+import { LiveRecord } from "@/components/LiveRecord";
 import { etTime, pct, price, sign, usdCompact } from "@/lib/format";
+import { getLiveSince, getLiveSummary } from "@/lib/live";
 import { PHASE_LABEL } from "@/lib/market";
 import { getBoard, type BoardRow, type Confidence } from "@/lib/signal";
 
@@ -64,6 +68,9 @@ export default async function Page() {
         </p>
       )}
 
+      <LiveRecord summary={getLiveSummary()} since={getLiveSince()} />
+
+      <h2 className="section-title">Backtest: 13 stocks since mid-2025</h2>
       <section className="track" aria-label="Backtest">
         <div className="stat">
           <span className="big">{weekend?.directionHitPct ?? "–"} %</span>
@@ -101,7 +108,9 @@ export default async function Page() {
             {rows.map((r) => (
               <tr key={r.ticker} className={r.error ? "muted" : undefined}>
                 <th scope="row">
-                  <span className="ticker">{r.ticker}</span>
+                  <Link href={`/stock/${r.ticker}`} className="ticker">
+                    {r.ticker} <span aria-hidden="true">→</span>
+                  </Link>
                   <span className="sub">{r.name}</span>
                 </th>
                 {r.error ? (
@@ -169,15 +178,7 @@ export default async function Page() {
         </ol>
       </section>
 
-      <footer>
-        <p>
-          <a href="https://www.coingecko.com/en/api" target="_blank" rel="noreferrer">
-            Data by CoinGecko API
-          </a>{" "}
-          · RWA and Solana onchain endpoints · Official close: Yahoo Finance · Updated {etTime(board.generatedAt)}
-        </p>
-        <p>Not financial advice. Tokenized stocks can trade away from the underlying share. Past accuracy does not guarantee future results.</p>
-      </footer>
+      <Footer updatedAt={board.generatedAt} />
     </main>
   );
 }
