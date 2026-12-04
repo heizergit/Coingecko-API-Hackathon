@@ -24,6 +24,16 @@ export async function getXStocks(): Promise<Map<string, XStock>> {
   return parseXStocks(await cg("/rwas/issuers/xstocks-ecosystem", REVALIDATE.issuer));
 }
 
+/** `/coins/markets`: token logos for the given coin ids (one call for all), keyed by coin id. */
+export async function getCoinImages(ids: string[]): Promise<Map<string, string>> {
+  if (!ids.length) return new Map();
+  const list = await cg<{ id: string; image?: string }[]>(
+    `/coins/markets?vs_currency=usd&ids=${[...ids].sort().join(",")}`,
+    REVALIDATE.issuer,
+  );
+  return new Map(list.flatMap((c) => (c.image ? [[c.id, c.image] as const] : [])));
+}
+
 /** `/onchain/networks/solana/tokens/{mint}/pools`: pools where the xStock is the base token, by liquidity. */
 export async function getPools(mint: string): Promise<Pool[]> {
   return parsePools(await cg(`/onchain/networks/solana/tokens/${mint}/pools?page=1`, REVALIDATE.pools), mint);

@@ -1,10 +1,11 @@
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Footer } from "@/components/Footer";
 import { LineChart } from "@/components/LineChart";
 import { AutoRefresh } from "@/components/LiveClient";
+import { TopBar } from "@/components/TopBar";
 import { etTime, pct, price, sign, usdCompact } from "@/lib/format";
-import { PHASE_LABEL } from "@/lib/market";
 import { findStock, getStockDetail } from "@/lib/signal";
 
 export const dynamic = "force-dynamic";
@@ -19,6 +20,14 @@ export async function generateMetadata({ params }: Params) {
 
 const CONF_LABEL: Record<string, string> = { high: "High", medium: "Medium", low: "Low" };
 const short = (a: string) => `${a.slice(0, 4)}…${a.slice(-4)}`;
+
+function ExtLink({ href, children }: { href: string; children: React.ReactNode }) {
+  return (
+    <a className="btn btn-ghost" href={href} target="_blank" rel="noreferrer">
+      {children} <span className="arrow" aria-hidden="true">↗</span>
+    </a>
+  );
+}
 const BIG = 0.005;
 
 function Hit({ hit }: { hit: boolean | null }) {
@@ -62,39 +71,25 @@ export default async function StockPage({ params }: Params) {
   const closure = d.current && d.current.points.length >= 2 ? d.current : null;
 
   return (
-    <main>
+    <>
       <AutoRefresh seconds={120} />
-      <p className="crumb">
-        <Link href="/">← All stocks</Link>
-      </p>
+      <TopBar market={d.market} />
+      {d.image && <Image src={d.image} alt="" width={560} height={560} className="hero-logo" priority />}
 
-      <header className="hero">
-        <p className="eyebrow">
-          {d.xstock?.symbol ?? `${d.ticker}x`} on Solana · {PHASE_LABEL[d.market.phase]}
-        </p>
+      <main>
+      <header className="hero hero-left">
+        <Link href="/" className="btn btn-ghost btn-back">
+          <span className="arrow" aria-hidden="true">←</span> All stocks
+        </Link>
         <h1>
           {d.ticker} <span className="light">{d.name}</span>
         </h1>
         {d.xstock && (
-          <p className="lede small">
-            Mint{" "}
-            <a href={`https://solscan.io/token/${d.xstock.mint}`} target="_blank" rel="noreferrer" className="mono">
-              {short(d.xstock.mint)}
-            </a>
-            {f && (
-              <>
-                {" "}
-                · largest pool{" "}
-                <a href={`https://www.geckoterminal.com/solana/pools/${f.pool.address}`} target="_blank" rel="noreferrer">
-                  {f.pool.name} on {f.pool.dex}
-                </a>
-              </>
-            )}{" "}
-            ·{" "}
-            <a href={`https://www.coingecko.com/en/coins/${d.xstock.coinId}`} target="_blank" rel="noreferrer">
-              CoinGecko
-            </a>
-          </p>
+          <div className="actions">
+            {f && <ExtLink href={`https://www.geckoterminal.com/solana/pools/${f.pool.address}`}>{f.pool.name} on {f.pool.dex}</ExtLink>}
+            <ExtLink href={`https://solscan.io/token/${d.xstock.mint}`}>Mint {short(d.xstock.mint)}</ExtLink>
+            <ExtLink href={`https://www.coingecko.com/en/coins/${d.xstock.coinId}`}>CoinGecko</ExtLink>
+          </div>
         )}
       </header>
 
@@ -129,11 +124,10 @@ export default async function StockPage({ params }: Params) {
       )}
 
       {tokenSeries.length > 1 && (
-        <section>
-          <h2 className="section-title">{d.xstock?.symbol ?? d.ticker} on Solana vs. the official close</h2>
-          <p className="section-sub">
-            Hourly price of the largest Solana pool. The shaded areas are US market hours; everything outside them is
-            the onchain market trading while Wall Street is closed.
+        <section className="section">
+          <h2 className="h2">{d.xstock?.symbol ?? d.ticker} on Solana vs. the official close</h2>
+          <p className="section-lede">
+            Shaded: US market hours. Everything else is Solana trading while Wall Street is closed.
           </p>
           <LineChart
             ariaLabel={`Hourly price of ${d.ticker} xStock on Solana with official closing prices, last days`}
@@ -148,13 +142,12 @@ export default async function StockPage({ params }: Params) {
         </section>
       )}
 
-      <section>
-        <h2 className="section-title">This closure, hour by hour</h2>
+      <section className="section">
+        <h2 className="h2">This closure, hour by hour</h2>
         {closure ? (
           <>
-            <p className="section-sub">
-              Implied gap for the open on {closure.openDate}, as recorded every hour by the live recorder. The line at
-              3:30 AM ET is the checkpoint we score, before any pre-market trading.
+            <p className="section-lede">
+              Implied gap for the open on {closure.openDate}, recorded every hour. We score the reading at 3:30 AM ET.
             </p>
             <LineChart
               ariaLabel={`Implied opening gap of ${d.ticker}, recorded hourly since the last close`}
@@ -174,10 +167,10 @@ export default async function StockPage({ params }: Params) {
       </section>
 
       {t && (
-        <section>
-          <h2 className="section-title">Track record for {d.ticker}</h2>
-          <p className="section-sub">Backtest since {t.since}: the move at 3:30 AM ET against the real opening gap.</p>
-          <div className="track">
+        <section className="section">
+          <h2 className="h2">Track record for {d.ticker}</h2>
+          <p className="section-lede">Backtest since {t.since}, read at 3:30 AM ET against the real opening gap.</p>
+          <div className="stats">
             <div className="stat">
               <span className="big">{t.earlyWeekend?.directionHitPct ?? "–"} %</span>
               <span>weekend gaps over 0.5 % called right ({t.earlyWeekend?.n ?? 0} weekends)</span>
@@ -232,9 +225,9 @@ export default async function StockPage({ params }: Params) {
       )}
 
       {d.pools.length > 0 && (
-        <section>
-          <h2 className="section-title">Solana pools</h2>
-          <p className="section-sub">Pools more than 5 % away from the largest pool are ignored for the forecast.</p>
+        <section className="section">
+          <h2 className="h2">Solana pools</h2>
+          <p className="section-lede">Pools more than 5 % away from the largest pool are ignored for the forecast.</p>
           <div className="table-wrap">
             <table>
               <thead>
@@ -272,6 +265,7 @@ export default async function StockPage({ params }: Params) {
       )}
 
       <Footer updatedAt={d.generatedAt} />
-    </main>
+      </main>
+    </>
   );
 }

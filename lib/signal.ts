@@ -1,7 +1,7 @@
 import "server-only";
 import track from "@/data/track-record.json";
 import { STOCKS } from "./config.ts";
-import { getHourlyCandles, getPools, getXStocks } from "./coingecko.ts";
+import { getCoinImages, getHourlyCandles, getPools, getXStocks } from "./coingecko.ts";
 import { computeForecast, type Candle, type Confidence, type Forecast, type Pool, type XStock } from "./forecast.ts";
 import { getLiveHistory, getLiveSession } from "./live.ts";
 import { isTradingDay, marketState, sessionFor, type MarketState } from "./market.ts";
@@ -22,6 +22,8 @@ export interface BoardRow extends Partial<Forecast> {
   name: string;
   symbol?: string;
   mint?: string;
+  /** token logo from CoinGecko */
+  image?: string;
   error?: string;
   poolsUsed: number;
   reasons: string[];
@@ -57,13 +59,21 @@ async function buildRow(
   }
 }
 
+/** Logos of the tracked stocks: one cached call shared by the board and every detail page */
+function stockImages(xstocks: Map<string, XStock>) {
+  const ids = STOCKS.flatMap((s) => xstocks.get(s.ticker)?.coinId ?? []);
+  return getCoinImages(ids).catch(() => new Map<string, string>());
+}
+
 export async function getBoard(now = Date.now()): Promise<Board> {
   const market = marketState(now);
   const xstocks = await getXStocks();
+  const images = await stockImages(xstocks);
   const rows = await Promise.all(
-    STOCKS.map((s) => {
+    STOCKS.map(async (s) => {
       const x = xstocks.get(s.ticker);
-      return buildRow(s, x?.mint, x?.symbol, market, now);
+      const row = await buildRow(s, x?.mint, x?.symbol, market, now);
+      return { ...row, image: x ? images.get(x.coinId) : undefined };
     }),
   );
   return { generatedAt: now, market, rows, track: track.overall, trackGeneratedAt: track.generatedAt };
@@ -77,6 +87,7 @@ export interface StockDetail {
   ticker: string;
   name: string;
   xstock?: XStock;
+  image?: string;
   forecast?: Forecast;
   error?: string;
   /** Solana pools of the xStock (largest first) with their price gap to the largest pool */
@@ -127,8 +138,10 @@ export async function getStockDetail(ticker: string, now = Date.now()): Promise<
   }
 
   try {
-    detail.xstock = (await getXStocks()).get(stock.ticker);
+    const xstocks = await getXStocks();
+    detail.xstock = xstocks.get(stock.ticker);
     if (!detail.xstock) return { ...detail, error: "No xStock with a Solana mint" };
+    detail.image = (await stockImages(xstocks)).get(detail.xstock.coinId);
     const [pools, daily] = await Promise.all([getPools(detail.xstock.mint), getDailyBars(stock.ticker).catch(() => null)]);
     if (!pools[0]) return { ...detail, error: "No Solana pool with enough liquidity" };
     detail.pools = pools.slice(0, 5).map((p) => ({ ...p, deviationPct: p.priceUsd / pools[0].priceUsd - 1 }));
