@@ -1,0 +1,20 @@
+{
+ "updatedAt": "2026-12-04T13:15:57.367Z",
+ "closures": [],
+ "overall": {
+  "early": {
+   "n": 0,
+   "maeModelBp": null,
+   "maeBaselineBp": null,
+   "directionHits": 0,
+   "directionCounted": 0
+  },
+  "preOpen": {
+   "n": 0,
+   "maeModelBp": null,
+   "maeBaselineBp": null,
+   "directionHits": 0,
+   "directionCounted": 0
+  }
+ }
+}
