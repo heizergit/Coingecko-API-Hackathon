@@ -957,6 +957,142 @@
      "pool": "8aDaBQkTrS6HVMjyc6EZebgdiaXhLYGriDWKWWp1NpFF"
     }
    }
+  },
+  {
+   "at": "2026-12-06T21:57:09.201Z",
+   "phase": "weekend",
+   "rows": {
+    "CRCL": {
+     "tokenPrice": 44.467454,
+     "tokenPriceAtClose": 44.650471,
+     "movePct": -0.004099,
+     "refClose": 44.7,
+     "impliedOpen": 44.5168,
+     "confidence": "high",
+     "volumeSinceCloseUsd": 12562690,
+     "pool": "GYqHjuDzTiw7i52Xv1qohDE6eJr6eSZpsrBVikGZyaFV"
+    },
+    "HOOD": {
+     "tokenPrice": 69.456693,
+     "tokenPriceAtClose": 69.058572,
+     "movePct": 0.005765,
+     "refClose": 69.06,
+     "impliedOpen": 69.4581,
+     "confidence": "low",
+     "volumeSinceCloseUsd": 158833,
+     "pool": "DXWbip5LducMAbDSSpLYz9Xik3253EPeAYQufQtx7LXs"
+    },
+    "MSFT": {
+     "tokenPrice": 454.841465,
+     "tokenPriceAtClose": 454.252669,
+     "movePct": 0.001296,
+     "refClose": 450,
+     "impliedOpen": 450.5833,
+     "confidence": "high",
+     "volumeSinceCloseUsd": 599556,
+     "pool": "D6bRhQUcR9B7bPbbqgxpE17MjyUjBtr8hHQCcJoHrrv1"
+    },
+    "COIN": {
+     "tokenPrice": 89.984772,
+     "tokenPriceAtClose": 90.932474,
+     "movePct": -0.010422,
+     "refClose": 91.32,
+     "impliedOpen": 90.3683,
+     "confidence": "low",
+     "volumeSinceCloseUsd": 37443,
+     "pool": "w7SGmPeXoMCsjvXqgsAmUn56uypyDsjAtsxeVkaiqxa"
+    },
+    "META": {
+     "tokenPrice": 627.744852,
+     "tokenPriceAtClose": 625.832395,
+     "movePct": 0.003056,
+     "refClose": 625.7,
+     "impliedOpen": 627.6121,
+     "confidence": "high",
+     "volumeSinceCloseUsd": 168974,
+     "pool": "3L7KbPVaAQA4UTecaGQYsm6UCq5F3sZM9zAYkxqYt63j"
+    },
+    "GOOGL": {
+     "tokenPrice": 290.258311,
+     "tokenPriceAtClose": 286.58111,
+     "movePct": 0.012831,
+     "refClose": 285.39,
+     "impliedOpen": 289.0519,
+     "confidence": "high",
+     "volumeSinceCloseUsd": 371516,
+     "pool": "B8YAwjGYk6qidWzGBXMAxP7nYfG8g74EZ3Y4gFSsobRw"
+    },
+    "NVDA": {
+     "tokenPrice": 139.979793,
+     "tokenPriceAtClose": 139.373389,
+     "movePct": 0.004351,
+     "refClose": 138.81,
+     "impliedOpen": 139.414,
+     "confidence": "high",
+     "volumeSinceCloseUsd": 5031096,
+     "pool": "49iMatQtoyabsYAQc8GafVq6aeBFVDxSRH44oiatyyw6"
+    },
+    "QQQ": {
+     "tokenPrice": 660.471118,
+     "tokenPriceAtClose": 658.356092,
+     "movePct": 0.003213,
+     "refClose": 654.41,
+     "impliedOpen": 656.5123,
+     "confidence": "high",
+     "volumeSinceCloseUsd": 2691854,
+     "pool": "GMjGLWzvK75LPetrgAmdeXnvxc4fUuQPwJxeQqTDU1aG"
+    },
+    "AMZN": {
+     "tokenPrice": 255.668754,
+     "tokenPriceAtClose": 254.133246,
+     "movePct": 0.006042,
+     "refClose": 254.52,
+     "impliedOpen": 256.0578,
+     "confidence": "high",
+     "volumeSinceCloseUsd": 182974,
+     "pool": "6m5aXAve4uh6Kt4ytKyCLWNMjd8PYP5vujwNCtycrUiD"
+    },
+    "AAPL": {
+     "tokenPrice": 346.596637,
+     "tokenPriceAtClose": 346.857481,
+     "movePct": -0.000752,
+     "refClose": 345.87,
+     "impliedOpen": 345.6099,
+     "confidence": "high",
+     "volumeSinceCloseUsd": 141374,
+     "pool": "CKwJZwm7oj3nu4653N1EpDrqXbXAYXoPFiPeEnLouF8y"
+    },
+    "TSLA": {
+     "tokenPrice": 414.832624,
+     "tokenPriceAtClose": 408.86276,
+     "movePct": 0.014601,
+     "refClose": 410.65,
+     "impliedOpen": 416.646,
+     "confidence": "high",
+     "volumeSinceCloseUsd": 1895878,
+     "pool": "8aDaBQkTrS6HVMjyc6EZebgdiaXhLYGriDWKWWp1NpFF"
+    },
+    "SPY": {
+     "tokenPrice": 733.317447,
+     "tokenPriceAtClose": 734.876868,
+     "movePct": -0.002122,
+     "refClose": 728.08,
+     "impliedOpen": 726.535,
+     "confidence": "high",
+     "volumeSinceCloseUsd": 658768,
+     "pool": "6truu3rZuiB9rKQg4VYC3Dt3QwV7DgwGqXrYUcrvnDDE"
+    },
+    "MSTR": {
+     "tokenPrice": 62.451358,
+     "tokenPriceAtClose": 64.829192,
+     "movePct": -0.036678,
+     "refClose": 64.4,
+     "impliedOpen": 62.0379,
+     "confidence": "high",
+     "volumeSinceCloseUsd": 2753081,
+     "pool": "2ngTuP7xA581dqX9uJkGRqxmKuehY3k4SDfPebeoRG2J"
+    }
+   }
   }
  ],
  "result": null
