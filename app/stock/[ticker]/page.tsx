@@ -5,6 +5,7 @@ import { Footer } from "@/components/Footer";
 import { LineChart } from "@/components/LineChart";
 import { AutoRefresh } from "@/components/LiveClient";
 import { TopBar } from "@/components/TopBar";
+import { TradePanel } from "@/components/TradePanel";
 import { etTime, pct, price, sign, usdCompact } from "@/lib/format";
 import { findStock, getStockDetail } from "@/lib/signal";
 
@@ -67,6 +68,13 @@ export default async function StockPage({ params }: Params) {
     })),
   ];
 
+  const reference =
+    f && open && f.livePremiumPct !== undefined
+      ? { label: "the stock right now", price: f.tokenPrice / (1 + f.livePremiumPct) }
+      : f?.impliedOpen
+        ? { label: "the implied open", price: f.impliedOpen }
+        : undefined;
+
   const tokenSeries = d.candles.map((c) => ({ t: (c.ts + 3600) * 1000, v: c.close }));
   const closure = d.current && d.current.points.length >= 2 ? d.current : null;
 
@@ -120,6 +128,23 @@ export default async function StockPage({ params }: Params) {
               ))}
             </ul>
           </div>
+        </section>
+      )}
+
+      {d.xstock && (
+        <section className="section" id="trade">
+          <h2 className="h2">Trade {d.xstock.symbol}</h2>
+          <p className="section-lede">
+            See the real cost of your order before you sign: fees, slippage and how far your price is from{" "}
+            {open ? "the stock right now" : "where the stock is expected to open"}.
+          </p>
+          <TradePanel
+            ticker={d.ticker}
+            symbol={d.xstock.symbol}
+            mint={d.xstock.mint}
+            reference={reference}
+            confidence={f?.confidence}
+          />
         </section>
       )}
 
