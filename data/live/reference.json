@@ -1,6 +1,6 @@
 {
  "source": "Yahoo Finance daily bars and Solana mint multipliers, recorded by scripts/live.mjs",
- "updatedAt": "2026-12-07T21:25:26.301Z",
+ "updatedAt": "2026-12-07T22:25:30.607Z",
  "tickers": {
   "NVDA": [
    {
@@ -100,7 +100,7 @@
    },
    {
     "date": "2026-12-07",
-    "open": 129.68,
+    "open": 129.6,
     "close": 130.87
    }
   ],
@@ -712,7 +712,7 @@
    },
    {
     "date": "2026-12-07",
-    "open": 457.3,
+    "open": 456.49,
     "close": 458.57
    }
   ],
@@ -814,7 +814,7 @@
    },
    {
     "date": "2026-12-07",
-    "open": 63.875,
+    "open": 63.816,
     "close": 65.07
    }
   ],
@@ -1223,7 +1223,7 @@
    {
     "date": "2026-12-07",
     "open": 724.86,
-    "close": 721.19
+    "close": 721.14
    }
   ],
   "QQQ": [

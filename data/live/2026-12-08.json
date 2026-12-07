@@ -141,6 +141,142 @@
      "pool": "B8YAwjGYk6qidWzGBXMAxP7nYfG8g74EZ3Y4gFSsobRw"
     }
    }
+  },
+  {
+   "at": "2026-12-07T22:25:29.401Z",
+   "phase": "post",
+   "rows": {
+    "COIN": {
+     "tokenPrice": 99.104818,
+     "tokenPriceAtClose": 98.152393,
+     "movePct": 0.009704,
+     "refClose": 98.55,
+     "impliedOpen": 99.5063,
+     "confidence": "low",
+     "volumeSinceCloseUsd": 1653,
+     "pool": "w7SGmPeXoMCsjvXqgsAmUn56uypyDsjAtsxeVkaiqxa"
+    },
+    "META": {
+     "tokenPrice": 653.401771,
+     "tokenPriceAtClose": 650.624195,
+     "movePct": 0.004269,
+     "refClose": 650.6,
+     "impliedOpen": 653.3774,
+     "confidence": "medium",
+     "volumeSinceCloseUsd": 25848,
+     "pool": "3L7KbPVaAQA4UTecaGQYsm6UCq5F3sZM9zAYkxqYt63j"
+    },
+    "MSFT": {
+     "tokenPrice": 461.008962,
+     "tokenPriceAtClose": 459.296282,
+     "movePct": 0.003729,
+     "refClose": 458.57,
+     "impliedOpen": 460.28,
+     "confidence": "low",
+     "volumeSinceCloseUsd": 4913,
+     "pool": "D6bRhQUcR9B7bPbbqgxpE17MjyUjBtr8hHQCcJoHrrv1"
+    },
+    "CRCL": {
+     "tokenPrice": 46.053107,
+     "tokenPriceAtClose": 45.779689,
+     "movePct": 0.005972,
+     "refClose": 45.57,
+     "impliedOpen": 45.8422,
+     "confidence": "medium",
+     "volumeSinceCloseUsd": 60662,
+     "pool": "GYqHjuDzTiw7i52Xv1qohDE6eJr6eSZpsrBVikGZyaFV"
+    },
+    "QQQ": {
+     "tokenPrice": 643.96478,
+     "tokenPriceAtClose": 642.563402,
+     "movePct": 0.002181,
+     "refClose": 644.16,
+     "impliedOpen": 645.5648,
+     "confidence": "medium",
+     "volumeSinceCloseUsd": 34971,
+     "pool": "GMjGLWzvK75LPetrgAmdeXnvxc4fUuQPwJxeQqTDU1aG"
+    },
+    "TSLA": {
+     "tokenPrice": 368.468408,
+     "tokenPriceAtClose": 368.091762,
+     "movePct": 0.001023,
+     "refClose": 368.12,
+     "impliedOpen": 368.4967,
+     "confidence": "medium",
+     "volumeSinceCloseUsd": 71068,
+     "pool": "8aDaBQkTrS6HVMjyc6EZebgdiaXhLYGriDWKWWp1NpFF"
+    },
+    "MSTR": {
+     "tokenPrice": 65.358026,
+     "tokenPriceAtClose": 65.162029,
+     "movePct": 0.003008,
+     "refClose": 65.07,
+     "impliedOpen": 65.2657,
+     "confidence": "low",
+     "volumeSinceCloseUsd": 6433,
+     "pool": "2ngTuP7xA581dqX9uJkGRqxmKuehY3k4SDfPebeoRG2J"
+    },
+    "AMZN": {
+     "tokenPrice": 256.068202,
+     "tokenPriceAtClose": 255.488444,
+     "movePct": 0.002269,
+     "refClose": 255.26,
+     "impliedOpen": 255.8392,
+     "confidence": "low",
+     "volumeSinceCloseUsd": 1963,
+     "pool": "6m5aXAve4uh6Kt4ytKyCLWNMjd8PYP5vujwNCtycrUiD"
+    },
+    "HOOD": {
+     "tokenPrice": 68.775729,
+     "tokenPriceAtClose": 68.775729,
+     "movePct": 0,
+     "refClose": 69.09,
+     "impliedOpen": 69.09,
+     "confidence": "low",
+     "volumeSinceCloseUsd": 0,
+     "pool": "DXWbip5LducMAbDSSpLYz9Xik3253EPeAYQufQtx7LXs"
+    },
+    "GOOGL": {
+     "tokenPrice": 288.484988,
+     "tokenPriceAtClose": 287.690193,
+     "movePct": 0.002763,
+     "refClose": 287.75,
+     "impliedOpen": 288.545,
+     "confidence": "low",
+     "volumeSinceCloseUsd": 4690,
+     "pool": "B8YAwjGYk6qidWzGBXMAxP7nYfG8g74EZ3Y4gFSsobRw"
+    },
+    "NVDA": {
+     "tokenPrice": 130.52109,
+     "tokenPriceAtClose": 130.599396,
+     "movePct": -0.0006,
+     "refClose": 130.87,
+     "impliedOpen": 130.7915,
+     "confidence": "high",
+     "volumeSinceCloseUsd": 100102,
+     "pool": "49iMatQtoyabsYAQc8GafVq6aeBFVDxSRH44oiatyyw6"
+    },
+    "AAPL": {
+     "tokenPrice": 348.893037,
+     "tokenPriceAtClose": 349.196335,
+     "movePct": -0.000869,
+     "refClose": 349.46,
+     "impliedOpen": 349.1565,
+     "confidence": "low",
+     "volumeSinceCloseUsd": 1074,
+     "pool": "CKwJZwm7oj3nu4653N1EpDrqXbXAYXoPFiPeEnLouF8y"
+    },
+    "SPY": {
+     "tokenPrice": 722.666757,
+     "tokenPriceAtClose": 719.338619,
+     "movePct": 0.004627,
+     "refClose": 721.14,
+     "impliedOpen": 724.4765,
+     "confidence": "low",
+     "volumeSinceCloseUsd": 3623,
+     "pool": "6truu3rZuiB9rKQg4VYC3Dt3QwV7DgwGqXrYUcrvnDDE"
+    }
+   }
   }
  ],
  "result": null
