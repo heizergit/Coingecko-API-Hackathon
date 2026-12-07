@@ -3,11 +3,17 @@ name: Live forecast recorder
 # While the US market is closed: record every forecast once an hour.
 # After the open: score the closure against the real opening gap.
 # Each run commits to data/live/, so the git history proves the forecast existed before the open.
+#
+# Main trigger: an external scheduler (cron-job.org) starts this workflow through the GitHub API
+# (POST /repos/{owner}/{repo}/actions/workflows/live-forecast.yml/dispatches, body {"ref":"main"})
+# every hour at :25 UTC and on weekdays at 14:15 UTC. Manual starts run within seconds; GitHub's own
+# schedule below is often hours late or skipped, so it only serves as a backup.
+# Key times (winter, UTC): 08:25 is the last run before the 03:30 ET checkpoint, 14:15 and 14:25 come
+# just before the 09:30 ET open.
 on:
-  schedule:
-    - cron: "17 * * * *"        # hourly
-    - cron: "2 8,14 * * 1-5"    # extra runs just before 03:30 ET and 09:30 ET (winter time, UTC)
   workflow_dispatch:
+  schedule:
+    - cron: "17 */3 * * *"      # backup only
 
 permissions:
   contents: write
