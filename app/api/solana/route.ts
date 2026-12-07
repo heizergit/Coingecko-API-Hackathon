@@ -1,6 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { getXStocks } from "@/lib/coingecko";
-import { BASE58, getMintInfo, getTokenBalance } from "@/lib/solana";
+import { multiplierAt } from "@/lib/forecast";
+import { BASE58, getMintScale, getTokenBalance } from "@/lib/solana";
 
 // Read-only helper for the trade panel. Only USDC and the tracked xStocks are allowed, so this is
 // not an open RPC proxy.
@@ -22,7 +23,11 @@ export async function GET(req: NextRequest) {
     const mint = q.get("mint");
     if (mint) {
       if (!BASE58.test(mint) || !(await allowed(mint))) return NextResponse.json({ error: "Mint not allowed" }, { status: 400 });
-      return NextResponse.json(await getMintInfo(mint), { headers: { "Cache-Control": "public, max-age=300" } });
+      const s = await getMintScale(mint);
+      return NextResponse.json(
+        { decimals: s.decimals, multiplier: multiplierAt(s, Date.now() / 1000) },
+        { headers: { "Cache-Control": "public, max-age=300" } },
+      );
     }
 
     const owner = q.get("owner");

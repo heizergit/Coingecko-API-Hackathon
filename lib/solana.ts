@@ -1,4 +1,5 @@
 import "server-only";
+import { parseMintScale, type MintScale } from "./forecast.ts";
 import { memo } from "./memo.ts";
 
 // Read-only Solana RPC on the server. The public endpoint rejects browser origins, and a private
@@ -22,34 +23,9 @@ async function rpc<T>(method: string, params: unknown[]): Promise<T> {
   return j.result as T;
 }
 
-export interface MintInfo {
-  decimals: number;
-  /** Token-2022 scaled UI amount: UI amount = raw amount × multiplier (xStocks use it for dividends and splits) */
-  multiplier: number;
-}
-
-interface ScaledConfig {
-  multiplier?: string;
-  newMultiplier?: string;
-  newMultiplierEffectiveTimestamp?: number;
-}
-
-export function getMintInfo(mint: string): Promise<MintInfo> {
-  return memo(`mint:${mint}`, 600, async () => {
-    const r = await rpc<{ value: { data: { parsed: { info: { decimals: number; extensions?: { extension: string; state: ScaledConfig }[] } } } } | null }>(
-      "getAccountInfo",
-      [mint, { encoding: "jsonParsed" }],
-    );
-    const info = r.value?.data.parsed.info;
-    if (!info) throw new Error("Unknown mint");
-    const s = info.extensions?.find((e) => e.extension === "scaledUiAmountConfig")?.state;
-    let multiplier = 1;
-    if (s) {
-      const switched = s.newMultiplierEffectiveTimestamp && Date.now() / 1000 >= s.newMultiplierEffectiveTimestamp;
-      multiplier = Number(switched ? s.newMultiplier : s.multiplier) || 1;
-    }
-    return { decimals: info.decimals, multiplier };
-  });
+/** Decimals and scaled-UI multiplier of a mint (cached 10 minutes) */
+export function getMintScale(mint: string): Promise<MintScale> {
+  return memo(`mint:${mint}`, 600, async () => parseMintScale(await rpc("getAccountInfo", [mint, { encoding: "jsonParsed" }])));
 }
 
 /** Raw balance of one token in a wallet ("0" if it has no account) */

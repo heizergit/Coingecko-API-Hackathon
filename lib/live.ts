@@ -1,6 +1,7 @@
 import "server-only";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
+import type { MintScale } from "./forecast.ts";
 
 // Reads what the live recorder (scripts/live.mjs, GitHub Actions) commits to data/live/.
 // Deployed copies update with every bot commit (each push redeploys).
@@ -98,6 +99,11 @@ export function getLiveHistory(ticker: string): (LiveTickerResult & { openDate: 
 /** Official daily bars as last recorded by the bot (fallback when Yahoo is not reachable) */
 export function getRecordedBars(ticker: string): { date: string; open: number; close: number }[] {
   return read<{ tickers: Record<string, { date: string; open: number; close: number }[]> }>("reference.json")?.tickers[ticker] ?? [];
+}
+
+/** Scaled-UI multiplier of a stock's mint as last recorded by the bot (fallback when the RPC is not reachable) */
+export function getRecordedScale(ticker: string): MintScale | null {
+  return read<{ scales?: Record<string, MintScale> }>("reference.json")?.scales?.[ticker] ?? null;
 }
 
 /** Date of the first recorded closure (the live record starts there) */

@@ -1,6 +1,6 @@
 {
- "source": "Yahoo Finance daily bars, recorded by scripts/live.mjs",
- "updatedAt": "2026-12-07T15:41:42.489Z",
+ "source": "Yahoo Finance daily bars and Solana mint multipliers, recorded by scripts/live.mjs",
+ "updatedAt": "2026-12-07T16:24:06.335Z",
  "tickers": {
   "NVDA": [
    {
@@ -1263,5 +1263,79 @@
     "close": 654.41
    }
   ]
+ },
+ "scales": {
+  "NVDA": {
+   "decimals": 8,
+   "multiplier": 1.001701196801074,
+   "newMultiplier": 1.0028200945446666,
+   "switchAt": 1796175000
+  },
+  "TSLA": {
+   "decimals": 8,
+   "multiplier": 1,
+   "newMultiplier": 1
+  },
+  "GOOGL": {
+   "decimals": 8,
+   "multiplier": 1.0023772500603487,
+   "newMultiplier": 1.0029181453141018,
+   "switchAt": 1796434200
+  },
+  "AAPL": {
+   "decimals": 8,
+   "multiplier": 1.0032690125398187,
+   "newMultiplier": 1.0038023030588032,
+   "switchAt": 1794447000
+  },
+  "AMZN": {
+   "decimals": 8,
+   "multiplier": 1,
+   "newMultiplier": 1
+  },
+  "META": {
+   "decimals": 8,
+   "multiplier": 1.002298265651938,
+   "newMultiplier": 1.0028515433272898,
+   "switchAt": 1789777800
+  },
+  "MSFT": {
+   "decimals": 8,
+   "multiplier": 1.0059033904787456,
+   "newMultiplier": 1.0072609810787718,
+   "switchAt": 1795051800
+  },
+  "MSTR": {
+   "decimals": 8,
+   "multiplier": 1,
+   "newMultiplier": 1
+  },
+  "CRCL": {
+   "decimals": 8,
+   "multiplier": 1,
+   "newMultiplier": 1
+  },
+  "COIN": {
+   "decimals": 8,
+   "multiplier": 1,
+   "newMultiplier": 1
+  },
+  "HOOD": {
+   "decimals": 8,
+   "multiplier": 1,
+   "newMultiplier": 1
+  },
+  "SPY": {
+   "decimals": 8,
+   "multiplier": 1.0057321559499792,
+   "newMultiplier": 1.007474126658766,
+   "switchAt": 1793454300
+  },
+  "QQQ": {
+   "decimals": 8,
+   "multiplier": 1.0027250296551051,
+   "newMultiplier": 1.0034560758968376,
+   "switchAt": 1789858800
+  }
  }
 }

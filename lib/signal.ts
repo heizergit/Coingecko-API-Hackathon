@@ -2,10 +2,11 @@ import "server-only";
 import track from "@/data/track-record.json";
 import { STOCKS } from "./config.ts";
 import { getCoinImages, getHourlyCandles, getPools, getXStocks } from "./coingecko.ts";
-import { computeForecast, type Candle, type Confidence, type Forecast, type Pool, type XStock } from "./forecast.ts";
-import { getLiveHistory, getLiveSession } from "./live.ts";
+import { computeForecast, perShare, type Candle, type Confidence, type Forecast, type Pool, type XStock } from "./forecast.ts";
+import { getLiveHistory, getLiveSession, getRecordedScale } from "./live.ts";
 import { isTradingDay, marketState, sessionFor, type MarketState } from "./market.ts";
 import { getDailyBars, getReference } from "./reference.ts";
+import { getMintScale } from "./solana.ts";
 
 export type { Confidence };
 
@@ -50,9 +51,13 @@ async function buildRow(
   if (!mint) return { ...row, error: "No xStock with a Solana mint" };
 
   try {
-    const [pools, ref] = await Promise.all([getPools(mint), getReference(stock.ticker, market.lastCloseDate)]);
-    if (!pools[0]) return { ...row, error: "No Solana pool with enough liquidity" };
-    const candles = await getHourlyCandles(pools[0].address);
+    const [rawPools, ref, scale] = await Promise.all([
+      getPools(mint),
+      getReference(stock.ticker, market.lastCloseDate),
+      getMintScale(mint).catch(() => getRecordedScale(stock.ticker)),
+    ]);
+    if (!rawPools[0]) return { ...row, error: "No Solana pool with enough liquidity" };
+    const { pools, candles } = perShare(rawPools, await getHourlyCandles(rawPools[0].address), scale, now);
     return { ...row, ...computeForecast(pools, candles, ref, market, now) };
   } catch (e) {
     return { ...row, error: e instanceof Error ? e.message : String(e) };
@@ -142,10 +147,15 @@ export async function getStockDetail(ticker: string, now = Date.now()): Promise<
     detail.xstock = xstocks.get(stock.ticker);
     if (!detail.xstock) return { ...detail, error: "No xStock with a Solana mint" };
     detail.image = (await stockImages(xstocks)).get(detail.xstock.coinId);
-    const [pools, daily] = await Promise.all([getPools(detail.xstock.mint), getDailyBars(stock.ticker).catch(() => null)]);
-    if (!pools[0]) return { ...detail, error: "No Solana pool with enough liquidity" };
+    const [rawPools, daily, scale] = await Promise.all([
+      getPools(detail.xstock.mint),
+      getDailyBars(stock.ticker).catch(() => null),
+      getMintScale(detail.xstock.mint).catch(() => getRecordedScale(stock.ticker)),
+    ]);
+    if (!rawPools[0]) return { ...detail, error: "No Solana pool with enough liquidity" };
+    const { pools, candles } = perShare(rawPools, await getHourlyCandles(rawPools[0].address), scale, now);
     detail.pools = pools.slice(0, 5).map((p) => ({ ...p, deviationPct: p.priceUsd / pools[0].priceUsd - 1 }));
-    detail.candles = await getHourlyCandles(pools[0].address);
+    detail.candles = candles;
 
     const ref = daily?.bars.find((b) => b.date === market.lastCloseDate);
     detail.forecast = computeForecast(pools, detail.candles, ref ? { close: ref.close, live: daily?.live } : null, market, now);

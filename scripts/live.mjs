@@ -12,7 +12,7 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { STOCKS } from "../lib/config.ts";
-import { computeForecast, parseCandles, parseDailyBars, parsePools, parseXStocks } from "../lib/forecast.ts";
+import { computeForecast, parseCandles, parseDailyBars, parseMintScale, parsePools, parseXStocks, perShare } from "../lib/forecast.ts";
 import { marketState } from "../lib/market.ts";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -27,10 +27,10 @@ if (!KEY) {
   process.exit(1);
 }
 
-async function getJson(url, headers = {}) {
+async function getJson(url, headers = {}, init = {}) {
   for (let attempt = 1; attempt <= 3; attempt++) {
     try {
-      const res = await fetch(url, { headers: { accept: "application/json", ...headers } });
+      const res = await fetch(url, { ...init, headers: { accept: "application/json", ...headers, ...init.headers } });
       if (res.ok) return await res.json();
       if (res.status !== 429 && res.status < 500) throw new Error(`HTTP ${res.status}`);
     } catch (e) {
@@ -39,6 +39,22 @@ async function getJson(url, headers = {}) {
     await new Promise((r) => setTimeout(r, 2000 * attempt));
   }
   throw new Error(`${url.split("?")[0]}: failed after retries`);
+}
+
+// Scaled-UI multiplier of each xStock mint (CoinGecko prices raw units; we work per share)
+const scales = {};
+async function mintScale(ticker, mint) {
+  try {
+    const j = await getJson("https://api.mainnet-beta.solana.com", {}, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "getAccountInfo", params: [mint, { encoding: "jsonParsed" }] }),
+    });
+    scales[ticker] = parseMintScale(j.result);
+  } catch {
+    /* fall back to the recorded scale, if any */
+  }
+  return scales[ticker] ?? null;
 }
 
 const cg = (path) => getJson(`https://pro-api.coingecko.com/api/v3${path}`, { "x-cg-pro-api-key": KEY });
@@ -83,14 +99,16 @@ async function snapshot(now, market) {
       const x = xstocks.get(ticker);
       if (!x) return;
       try {
-        const pools = parsePools(await cg(`/onchain/networks/solana/tokens/${x.mint}/pools?page=1`), x.mint);
-        if (!pools[0]) return;
-        const [candlesJson, ref] = await Promise.all([
-          cg(`/onchain/networks/solana/pools/${pools[0].address}/ohlcv/hour?aggregate=1&limit=120&token=base`),
+        const rawPools = parsePools(await cg(`/onchain/networks/solana/tokens/${x.mint}/pools?page=1`), x.mint);
+        if (!rawPools[0]) return;
+        const [candlesJson, ref, scale] = await Promise.all([
+          cg(`/onchain/networks/solana/pools/${rawPools[0].address}/ohlcv/hour?aggregate=1&limit=120&token=base`),
           dailyBars(ticker),
+          mintScale(ticker, x.mint),
         ]);
+        const { pools, candles } = perShare(rawPools, parseCandles(candlesJson), scale, now);
         const bar = ref?.bars.find((b) => b.date === market.lastCloseDate);
-        const f = computeForecast(pools, parseCandles(candlesJson), bar ? { close: bar.close } : null, market, now);
+        const f = computeForecast(pools, candles, bar ? { close: bar.close } : null, market, now);
         rows[ticker] = {
           tokenPrice: round(f.tokenPrice),
           tokenPriceAtClose: round(f.tokenPriceAtClose),
@@ -223,6 +241,14 @@ function writeSummary() {
 async function writeReference(market) {
   const file = join(LIVE, "reference.json");
   const prev = existsSync(file) ? load(file) : { tickers: {} };
+  if (!Object.keys(scales).length) {
+    // market open: no snapshot ran, read the multipliers here
+    const xstocks = parseXStocks(await cg("/rwas/issuers/xstocks-ecosystem"));
+    for (const { ticker } of STOCKS) {
+      const x = xstocks.get(ticker);
+      if (x) await mintScale(ticker, x.mint);
+    }
+  }
   const tickers = {};
   for (const { ticker } of STOCKS) {
     const ref = await dailyBars(ticker);
@@ -230,8 +256,14 @@ async function writeReference(market) {
     const fresh = bars?.length ? bars.map((b) => ({ date: b.date, open: round(b.open, 4), close: round(b.close, 4) })) : null;
     tickers[ticker] = fresh ?? prev.tickers[ticker] ?? [];
   }
-  if (JSON.stringify(tickers) === JSON.stringify(prev.tickers)) return;
-  save(file, { source: "Yahoo Finance daily bars, recorded by scripts/live.mjs", updatedAt: new Date().toISOString(), tickers });
+  const allScales = { ...prev.scales, ...scales };
+  if (JSON.stringify(tickers) === JSON.stringify(prev.tickers) && JSON.stringify(allScales) === JSON.stringify(prev.scales ?? {})) return;
+  save(file, {
+    source: "Yahoo Finance daily bars and Solana mint multipliers, recorded by scripts/live.mjs",
+    updatedAt: new Date().toISOString(),
+    tickers,
+    scales: allScales,
+  });
 }
 
 // ---------- main ----------

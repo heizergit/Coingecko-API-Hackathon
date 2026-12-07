@@ -30,6 +30,54 @@ export interface XStock {
   mint: string;
 }
 
+/**
+ * Token-2022 "scaled UI amount" of an xStock: one share = raw amount × multiplier. The issuer raises
+ * the multiplier for dividends and splits. CoinGecko onchain prices are per raw unit, so the price per
+ * share is price ÷ multiplier. Wallets, Jupiter and the stock itself are per share.
+ */
+export interface MintScale {
+  decimals: number;
+  multiplier: number;
+  /** next multiplier and when it takes effect (unix seconds), if one is scheduled or already passed */
+  newMultiplier?: number;
+  switchAt?: number;
+}
+
+/** `getAccountInfo` (jsonParsed) of a mint → its scale */
+export function parseMintScale(result: { value: { data: { parsed: { info: MintParsedInfo } } } | null }): MintScale {
+  const info = result.value?.data.parsed.info;
+  if (!info) throw new Error("Unknown mint");
+  const s = info.extensions?.find((e) => e.extension === "scaledUiAmountConfig")?.state;
+  if (!s) return { decimals: info.decimals, multiplier: 1 };
+  return {
+    decimals: info.decimals,
+    multiplier: Number(s.multiplier) || 1,
+    newMultiplier: s.newMultiplier ? Number(s.newMultiplier) : undefined,
+    switchAt: s.newMultiplierEffectiveTimestamp || undefined,
+  };
+}
+
+interface MintParsedInfo {
+  decimals: number;
+  extensions?: { extension: string; state: { multiplier?: string; newMultiplier?: string; newMultiplierEffectiveTimestamp?: number } }[];
+}
+
+/** multiplier in force at `t` (unix seconds) */
+export function multiplierAt(s: MintScale | null | undefined, t: number): number {
+  if (!s) return 1;
+  return s.newMultiplier && s.switchAt && t >= s.switchAt ? s.newMultiplier : s.multiplier;
+}
+
+/** Turn CoinGecko's per-raw-unit pool prices and candles into prices per share. Without a scale: unchanged. */
+export function perShare(pools: Pool[], candles: Candle[], s: MintScale | null | undefined, now: number) {
+  if (!s) return { pools, candles };
+  const m = multiplierAt(s, now / 1000);
+  return {
+    pools: pools.map((p) => ({ ...p, priceUsd: p.priceUsd / m })),
+    candles: candles.map((c) => ({ ...c, close: c.close / multiplierAt(s, c.ts + HOUR) })),
+  };
+}
+
 export interface DailyBar {
   /** session date in New York */
   date: string;
