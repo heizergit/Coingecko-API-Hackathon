@@ -5,7 +5,7 @@
 US market open, says how much to trust it, measures how often it was right, and lets you trade on it from your
 own wallet.
 
-**Live:** _link follows_ · Built for the CoinGecko API × Superteam "Long Tail" hackathon, Trading track ·
+**Live:** [implied-open-rouge.vercel.app](https://implied-open-rouge.vercel.app) · Built for the CoinGecko API × Superteam "Long Tail" hackathon, Trading track ·
 [Data by CoinGecko API](https://www.coingecko.com/en/api)
 
 ![Implied open per stock, with confidence](docs/screenshots/home.png)
