@@ -174,14 +174,17 @@ export default async function Page() {
               <span className="step-no mono">01</span>
               <h3>Read the move</h3>
               <p>
-                We compare each xStock&apos;s price in its largest Solana pool with its price at the last official close.
+                We compare each xStock&apos;s price across its Solana pools with its price at the last official close.
                 That move is the implied opening gap.
               </p>
             </li>
             <li>
               <span className="step-no mono">02</span>
               <h3>Price the open</h3>
-              <p>Implied open is the official close times one plus the move. Pools more than 5 % off are ignored.</p>
+              <p>
+                Implied open is the official close times one plus the move. Each pool counts by what it traded in the
+                last six hours, so an idle or stale pool cannot move the price.
+              </p>
             </li>
             <li>
               <span className="step-no mono">03</span>

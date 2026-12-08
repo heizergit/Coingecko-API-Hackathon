@@ -110,6 +110,7 @@ export default async function StockPage({ params }: Params) {
             <span className={`big mono ${sign(f.movePct)}`}>{pct(f.movePct)}</span>
             <span className="sub">
               {price(f.tokenPriceAtClose)} at the close → {price(f.tokenPrice)} now
+              {f.poolsUsed > 1 ? ` · weighted across ${f.poolsUsed} pools` : ""}
             </span>
           </div>
           <div className="card">
@@ -252,14 +253,18 @@ export default async function StockPage({ params }: Params) {
       {d.pools.length > 0 && (
         <section className="section">
           <h2 className="h2">Solana pools</h2>
-          <p className="section-lede">Pools more than 5 % away from the largest pool are ignored for the forecast.</p>
+          <p className="section-lede">
+            Prices are per share. Each pool counts by what it traded in the last six hours; pools more than 2 % away from
+            the rest are left out.
+          </p>
           <div className="table-wrap">
             <table>
               <thead>
                 <tr>
                   <th scope="col">Pool</th>
                   <th scope="col" className="num">Price</th>
-                  <th scope="col" className="num">vs. largest</th>
+                  <th scope="col" className="num">vs. weighted price</th>
+                  <th scope="col" className="num">Weight</th>
                   <th scope="col" className="num">Liquidity</th>
                   <th scope="col" className="num">Volume 24h</th>
                   <th scope="col" className="num">Trades 24h</th>
@@ -267,7 +272,7 @@ export default async function StockPage({ params }: Params) {
               </thead>
               <tbody>
                 {d.pools.map((p) => (
-                  <tr key={p.address} className={Math.abs(p.deviationPct) > 0.05 ? "muted" : undefined}>
+                  <tr key={p.address} className={p.weight === 0 ? "muted" : undefined}>
                     <th scope="row">
                       <a href={`https://www.geckoterminal.com/solana/pools/${p.address}`} target="_blank" rel="noreferrer">
                         {p.name}
@@ -278,6 +283,7 @@ export default async function StockPage({ params }: Params) {
                     </th>
                     <td className="num mono">{price(p.priceUsd)}</td>
                     <td className="num mono">{pct(p.deviationPct)}</td>
+                    <td className="num mono">{p.weight ? `${Math.round(p.weight * 100)} %` : "–"}</td>
                     <td className="num mono">{usdCompact(p.reserveUsd)}</td>
                     <td className="num mono">{usdCompact(p.volume24hUsd)}</td>
                     <td className="num mono">{p.trades24h.toLocaleString("en-US")}</td>

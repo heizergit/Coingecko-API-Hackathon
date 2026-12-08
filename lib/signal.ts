@@ -2,7 +2,7 @@ import "server-only";
 import track from "@/data/track-record.json";
 import { STOCKS } from "./config.ts";
 import { getCoinImages, getHourlyCandles, getPools, getXStocks } from "./coingecko.ts";
-import { computeForecast, perShare, type Candle, type Confidence, type Forecast, type Pool, type XStock } from "./forecast.ts";
+import { candlesPerShare, extraPools, computeForecast, perShare, type Candle, type MintScale, type Confidence, type Forecast, type Pool, type XStock } from "./forecast.ts";
 import { getLiveHistory, getLiveSession, getRecordedScale } from "./live.ts";
 import { isTradingDay, marketState, sessionFor, type MarketState } from "./market.ts";
 import { getDailyBars, getReference } from "./reference.ts";
@@ -57,8 +57,9 @@ async function buildRow(
       getMintScale(mint).catch(() => getRecordedScale(stock.ticker)),
     ]);
     if (!rawPools[0]) return { ...row, error: "No Solana pool with enough liquidity" };
-    const { pools, candles } = perShare(rawPools, await getHourlyCandles(rawPools[0].address), scale, now);
-    return { ...row, ...computeForecast(pools, candles, ref, market, now) };
+    const [topCandles, others] = await Promise.all([getHourlyCandles(rawPools[0].address), extraCandles(rawPools, scale)]);
+    const { pools, candles } = perShare(rawPools, topCandles, scale, now);
+    return { ...row, ...computeForecast(pools, candles, ref, market, now, others) };
   } catch (e) {
     return { ...row, error: e instanceof Error ? e.message : String(e) };
   }
@@ -68,6 +69,13 @@ async function buildRow(
 function stockImages(xstocks: Map<string, XStock>) {
   const ids = STOCKS.flatMap((s) => xstocks.get(s.ticker)?.coinId ?? []);
   return getCoinImages(ids).catch(() => new Map<string, string>());
+}
+
+/** Hourly candles of the pools after the largest one, per share, keyed by pool address */
+async function extraCandles(pools: Pool[], scale: MintScale | null) {
+  const extra = extraPools(pools);
+  const lists = await Promise.all(extra.map((p) => getHourlyCandles(p.address).catch(() => null)));
+  return Object.fromEntries(extra.flatMap((p, i) => (lists[i] ? [[p.address, candlesPerShare(lists[i], scale)]] : [])));
 }
 
 export async function getBoard(now = Date.now()): Promise<Board> {
@@ -96,7 +104,7 @@ export interface StockDetail {
   forecast?: Forecast;
   error?: string;
   /** Solana pools of the xStock (largest first) with their price gap to the largest pool */
-  pools: (Pool & { deviationPct: number })[];
+  pools: (Pool & { deviationPct: number; weight: number })[];
   /** hourly candles of the largest pool, oldest first */
   candles: Candle[];
   /** official closes of the real stock inside the candle window */
@@ -153,12 +161,18 @@ export async function getStockDetail(ticker: string, now = Date.now()): Promise<
       getMintScale(detail.xstock.mint).catch(() => getRecordedScale(stock.ticker)),
     ]);
     if (!rawPools[0]) return { ...detail, error: "No Solana pool with enough liquidity" };
-    const { pools, candles } = perShare(rawPools, await getHourlyCandles(rawPools[0].address), scale, now);
-    detail.pools = pools.slice(0, 5).map((p) => ({ ...p, deviationPct: p.priceUsd / pools[0].priceUsd - 1 }));
+    const [topCandles, others] = await Promise.all([getHourlyCandles(rawPools[0].address), extraCandles(rawPools, scale)]);
+    const { pools, candles } = perShare(rawPools, topCandles, scale, now);
     detail.candles = candles;
 
     const ref = daily?.bars.find((b) => b.date === market.lastCloseDate);
-    detail.forecast = computeForecast(pools, detail.candles, ref ? { close: ref.close, live: daily?.live } : null, market, now);
+    detail.forecast = computeForecast(pools, detail.candles, ref ? { close: ref.close, live: daily?.live } : null, market, now, others);
+    const f = detail.forecast;
+    detail.pools = pools.slice(0, 5).map((p) => ({
+      ...p,
+      deviationPct: p.priceUsd / f.tokenPrice - 1,
+      weight: f.priceBasis.find((b) => b.address === p.address)?.share ?? 0,
+    }));
 
     const from = (detail.candles[0]?.ts ?? now / 1000) * 1000;
     detail.closes = (daily?.bars ?? [])

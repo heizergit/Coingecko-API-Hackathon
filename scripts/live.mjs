@@ -12,7 +12,17 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { STOCKS } from "../lib/config.ts";
-import { computeForecast, parseCandles, parseDailyBars, parseMintScale, parsePools, parseXStocks, perShare } from "../lib/forecast.ts";
+import {
+  candlesPerShare,
+  computeForecast,
+  extraPools,
+  parseCandles,
+  parseDailyBars,
+  parseMintScale,
+  parsePools,
+  parseXStocks,
+  perShare,
+} from "../lib/forecast.ts";
 import { marketState } from "../lib/market.ts";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -106,9 +116,17 @@ async function snapshot(now, market) {
           dailyBars(ticker),
           mintScale(ticker, x.mint),
         ]);
+        const others = {};
+        for (const p of extraPools(rawPools)) {
+          try {
+            others[p.address] = candlesPerShare(parseCandles(await cg(`/onchain/networks/solana/pools/${p.address}/ohlcv/hour?aggregate=1&limit=120&token=base`)), scale);
+          } catch {
+            /* the weighted price works with fewer pools */
+          }
+        }
         const { pools, candles } = perShare(rawPools, parseCandles(candlesJson), scale, now);
         const bar = ref?.bars.find((b) => b.date === market.lastCloseDate);
-        const f = computeForecast(pools, candles, bar ? { close: bar.close } : null, market, now);
+        const f = computeForecast(pools, candles, bar ? { close: bar.close } : null, market, now, others);
         rows[ticker] = {
           tokenPrice: round(f.tokenPrice),
           tokenPriceAtClose: round(f.tokenPriceAtClose),
@@ -118,6 +136,7 @@ async function snapshot(now, market) {
           confidence: f.movePct === undefined ? null : f.confidence,
           volumeSinceCloseUsd: Math.round(f.volumeSinceCloseUsd),
           pool: f.pool.address,
+          poolsUsed: f.poolsUsed,
         };
       } catch (e) {
         rows[ticker] = { error: e.message };
