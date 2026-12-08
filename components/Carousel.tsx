@@ -182,12 +182,14 @@ export function Carousel({ children, label, title }: { children: ReactNode; labe
     <div className="carousel-wrap">
       <div className="carousel-nav">
         {title && <h2>{title}</h2>}
-        <button type="button" className="btn btn-round" onClick={() => stepRef.current(-1)} aria-label="Previous stocks">
-          <span aria-hidden="true">←</span>
-        </button>
-        <button type="button" className="btn btn-round" onClick={() => stepRef.current(1)} aria-label="Next stocks">
-          <span aria-hidden="true">→</span>
-        </button>
+        <div className="carousel-arrows">
+          <button type="button" className="btn btn-round btn-prev" onClick={() => stepRef.current(-1)} aria-label="Previous stocks">
+            <Arrow />
+          </button>
+          <button type="button" className="btn btn-round btn-next" onClick={() => stepRef.current(1)} aria-label="Next stocks">
+            <Arrow />
+          </button>
+        </div>
       </div>
       <div
         ref={ref}
@@ -208,5 +210,14 @@ export function Carousel({ children, label, title }: { children: ReactNode; labe
         {copies}
       </div>
     </div>
+  );
+}
+
+/** Right-pointing arrow; the previous button mirrors it in CSS */
+function Arrow() {
+  return (
+    <svg className="arrow-icon" width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+      <path d="M3 9h12M10 4l5 5-5 5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
   );
 }

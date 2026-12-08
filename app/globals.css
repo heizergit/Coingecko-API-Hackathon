@@ -196,9 +196,27 @@ html.seen .preloader { display: none; }
 .btn-ghost[target="_blank"]:hover .arrow { transform: translate(3px, -3px); }
 .btn-back:hover .arrow { transform: translateX(-4px); }
 
-.btn-round { width: 52px; padding: 0; color: var(--text); background: transparent; }
-.btn-round::before { transform: scale(0); border-radius: 50%; transform-origin: center; }
+/* round icon button: quiet glass at rest, fills white on hover, the arrow nudges the way it points */
+.btn-round {
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  color: var(--text);
+  background: rgb(255 255 255 / 0.04);
+  border-color: rgb(255 255 255 / 0.1);
+  -webkit-backdrop-filter: var(--blur);
+  backdrop-filter: var(--blur);
+  transition: color 0.3s var(--ease), border-color 0.3s var(--ease), transform 0.3s var(--ease);
+}
+.btn-round::before { background: var(--text); transform: scale(0); border-radius: 50%; transform-origin: center; }
+.btn-round:hover { color: var(--bg); border-color: var(--text); transform: none; }
 .btn-round:hover::before { transform: scale(1); }
+.btn-round:active { transform: scale(0.92); }
+.arrow-icon { display: block; transition: transform 0.3s var(--ease); }
+.btn-prev .arrow-icon { scale: -1 1; }
+/* the previous arrow is mirrored, so the same nudge moves it left */
+.btn-round:hover .arrow-icon { transform: translateX(2px); }
+.carousel-arrows { display: flex; gap: 8px; }
 
 /* ---------- hero ---------- */
 .hero {
