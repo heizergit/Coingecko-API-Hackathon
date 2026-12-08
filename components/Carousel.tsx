@@ -4,12 +4,14 @@ import { Children, cloneElement, isValidElement, useEffect, useRef, type ReactEl
 
 const SPEED = 28; // px per second while it drifts on its own
 const RESUME_MS = 2500; // pause after the user scrolled, dragged or clicked an arrow
+const HOVER_RESUME_MS = 600; // pause after the mouse left a card
 
 /**
  * Horizontal strip that drifts slowly in an endless loop. The cards are rendered twice and the
  * position wraps by the width of one set, so the loop has no seam.
  * Drag with the mouse (with a little momentum), scroll with touch, wheel or keys, or use the arrows.
- * It pauses while hovered or focused and for a moment after any interaction, and stays still for
+ * It pauses while the mouse is on a card (not on the empty edges of the strip) or a card has keyboard
+ * focus, and for a moment after any interaction. It stays still for
  * people who prefer reduced motion. A drag never counts as a click on the card underneath.
  */
 export function Carousel({ children, label, title }: { children: ReactNode; label: string; title?: string }) {
@@ -25,12 +27,14 @@ export function Carousel({ children, label, title }: { children: ReactNode; labe
     const el = ref.current;
     if (!el) return;
     const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    // touch screens keep :hover after a tap, so only devices with a real pointer pause on hover
+    const canHover = matchMedia("(hover: hover)").matches;
 
     let pos = el.scrollLeft; // virtual position as a float; scrollLeft only holds whole pixels
     let lastSet = -1;
     let period = 0;
     let raf = 0, prev = 0;
-    let hovered = false, focused = false, down = false;
+    let focused = false, down = false;
     let pauseUntil = 0;
     let glideV = 0; // momentum after a drag, px per ms
     let tween: { from: number; to: number; start: number; ms: number } | null = null;
@@ -75,9 +79,13 @@ export function Carousel({ children, label, title }: { children: ReactNode; labe
           el.classList.remove("dragging");
           pause();
         }
-      } else if (!reduce && period && !hovered && !focused && !down && t > pauseUntil) {
-        pos += (SPEED * dt) / 1000;
-        apply();
+      } else {
+        // ask the browser what is hovered on every frame instead of trusting enter/leave events
+        if (canHover && el.querySelector(":scope > :hover")) pauseUntil = Math.max(pauseUntil, t + HOVER_RESUME_MS);
+        if (!reduce && period && !focused && !down && t > pauseUntil) {
+          pos += (SPEED * dt) / 1000;
+          apply();
+        }
       }
       raf = requestAnimationFrame(frame);
     };
@@ -127,11 +135,6 @@ export function Carousel({ children, label, title }: { children: ReactNode; labe
       else glideV = v;
     };
 
-    const onEnter = (e: PointerEvent) => e.pointerType === "mouse" && (hovered = true);
-    const onLeave = () => {
-      hovered = false;
-      pause();
-    };
     const onTouch = () => pause();
     // keyboard focus only: a mouse click also focuses, but should not stop the drift for good
     const onFocusIn = (e: FocusEvent) => (focused = (e.target as Element).matches(":focus-visible"));
@@ -156,8 +159,6 @@ export function Carousel({ children, label, title }: { children: ReactNode; labe
 
     el.addEventListener("scroll", onScroll, { passive: true });
     el.addEventListener("pointerdown", onDown);
-    el.addEventListener("pointerenter", onEnter);
-    el.addEventListener("pointerleave", onLeave);
     el.addEventListener("touchstart", onTouch, { passive: true });
     el.addEventListener("focusin", onFocusIn);
     el.addEventListener("focusout", onFocusOut);
@@ -168,8 +169,6 @@ export function Carousel({ children, label, title }: { children: ReactNode; labe
       ro.disconnect();
       el.removeEventListener("scroll", onScroll);
       el.removeEventListener("pointerdown", onDown);
-      el.removeEventListener("pointerenter", onEnter);
-      el.removeEventListener("pointerleave", onLeave);
       el.removeEventListener("touchstart", onTouch);
       el.removeEventListener("focusin", onFocusIn);
       el.removeEventListener("focusout", onFocusOut);
