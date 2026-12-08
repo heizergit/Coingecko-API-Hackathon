@@ -685,6 +685,142 @@
      "pool": "B8YAwjGYk6qidWzGBXMAxP7nYfG8g74EZ3Y4gFSsobRw"
     }
    }
+  },
+  {
+   "at": "2026-12-08T02:25:24.663Z",
+   "phase": "overnight",
+   "rows": {
+    "MSTR": {
+     "tokenPrice": 64.107291,
+     "tokenPriceAtClose": 65.162029,
+     "movePct": -0.016186,
+     "refClose": 65.07,
+     "impliedOpen": 64.0168,
+     "confidence": "low",
+     "volumeSinceCloseUsd": 36429,
+     "pool": "2ngTuP7xA581dqX9uJkGRqxmKuehY3k4SDfPebeoRG2J"
+    },
+    "COIN": {
+     "tokenPrice": 97.652965,
+     "tokenPriceAtClose": 98.152393,
+     "movePct": -0.005088,
+     "refClose": 98.55,
+     "impliedOpen": 98.0486,
+     "confidence": "medium",
+     "volumeSinceCloseUsd": 12131,
+     "pool": "w7SGmPeXoMCsjvXqgsAmUn56uypyDsjAtsxeVkaiqxa"
+    },
+    "CRCL": {
+     "tokenPrice": 45.742343,
+     "tokenPriceAtClose": 45.779689,
+     "movePct": -0.000816,
+     "refClose": 45.57,
+     "impliedOpen": 45.5328,
+     "confidence": "high",
+     "volumeSinceCloseUsd": 262141,
+     "pool": "GYqHjuDzTiw7i52Xv1qohDE6eJr6eSZpsrBVikGZyaFV"
+    },
+    "AMZN": {
+     "tokenPrice": 254.993972,
+     "tokenPriceAtClose": 255.488444,
+     "movePct": -0.001935,
+     "refClose": 255.26,
+     "impliedOpen": 254.766,
+     "confidence": "medium",
+     "volumeSinceCloseUsd": 13933,
+     "pool": "6m5aXAve4uh6Kt4ytKyCLWNMjd8PYP5vujwNCtycrUiD"
+    },
+    "HOOD": {
+     "tokenPrice": 68.95558,
+     "tokenPriceAtClose": 68.775729,
+     "movePct": 0.002615,
+     "refClose": 69.09,
+     "impliedOpen": 69.2707,
+     "confidence": "low",
+     "volumeSinceCloseUsd": 29,
+     "pool": "DXWbip5LducMAbDSSpLYz9Xik3253EPeAYQufQtx7LXs"
+    },
+    "MSFT": {
+     "tokenPrice": 457.482609,
+     "tokenPriceAtClose": 459.296282,
+     "movePct": -0.003949,
+     "refClose": 458.57,
+     "impliedOpen": 456.7592,
+     "confidence": "low",
+     "volumeSinceCloseUsd": 9876,
+     "pool": "D6bRhQUcR9B7bPbbqgxpE17MjyUjBtr8hHQCcJoHrrv1"
+    },
+    "TSLA": {
+     "tokenPrice": 369.99939,
+     "tokenPriceAtClose": 368.091762,
+     "movePct": 0.005182,
+     "refClose": 368.12,
+     "impliedOpen": 370.0278,
+     "confidence": "high",
+     "volumeSinceCloseUsd": 147650,
+     "pool": "8aDaBQkTrS6HVMjyc6EZebgdiaXhLYGriDWKWWp1NpFF"
+    },
+    "AAPL": {
+     "tokenPrice": 349.534892,
+     "tokenPriceAtClose": 349.196335,
+     "movePct": 0.00097,
+     "refClose": 349.46,
+     "impliedOpen": 349.7988,
+     "confidence": "low",
+     "volumeSinceCloseUsd": 1695,
+     "pool": "CKwJZwm7oj3nu4653N1EpDrqXbXAYXoPFiPeEnLouF8y"
+    },
+    "QQQ": {
+     "tokenPrice": 643.817004,
+     "tokenPriceAtClose": 642.563402,
+     "movePct": 0.001951,
+     "refClose": 644.16,
+     "impliedOpen": 645.4167,
+     "confidence": "high",
+     "volumeSinceCloseUsd": 124724,
+     "pool": "GMjGLWzvK75LPetrgAmdeXnvxc4fUuQPwJxeQqTDU1aG"
+    },
+    "META": {
+     "tokenPrice": 650.678023,
+     "tokenPriceAtClose": 650.624195,
+     "movePct": 0.000083,
+     "refClose": 650.6,
+     "impliedOpen": 650.6538,
+     "confidence": "medium",
+     "volumeSinceCloseUsd": 43242,
+     "pool": "3L7KbPVaAQA4UTecaGQYsm6UCq5F3sZM9zAYkxqYt63j"
+    },
+    "NVDA": {
+     "tokenPrice": 132.539127,
+     "tokenPriceAtClose": 130.599396,
+     "movePct": 0.014853,
+     "refClose": 130.87,
+     "impliedOpen": 132.8137,
+     "confidence": "high",
+     "volumeSinceCloseUsd": 360993,
+     "pool": "49iMatQtoyabsYAQc8GafVq6aeBFVDxSRH44oiatyyw6"
+    },
+    "SPY": {
+     "tokenPrice": 722.427018,
+     "tokenPriceAtClose": 719.338619,
+     "movePct": 0.004293,
+     "refClose": 721.14,
+     "impliedOpen": 724.2361,
+     "confidence": "medium",
+     "volumeSinceCloseUsd": 40355,
+     "pool": "6truu3rZuiB9rKQg4VYC3Dt3QwV7DgwGqXrYUcrvnDDE"
+    },
+    "GOOGL": {
+     "tokenPrice": 288.770557,
+     "tokenPriceAtClose": 287.690193,
+     "movePct": 0.003755,
+     "refClose": 287.75,
+     "impliedOpen": 288.8306,
+     "confidence": "low",
+     "volumeSinceCloseUsd": 11375,
+     "pool": "B8YAwjGYk6qidWzGBXMAxP7nYfG8g74EZ3Y4gFSsobRw"
+    }
+   }
   }
  ],
  "result": null
