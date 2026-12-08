@@ -63,6 +63,17 @@ export function orderProblem(o: JupOrder): string | null {
   return o.errorMessage || "Jupiter could not build this swap";
 }
 
+/** Plain-language reason for a swap that did not land. Program errors arrive as bare numbers. */
+export function executeProblem(r: JupExecute): string {
+  const text = r.error ?? "";
+  const n = Number(text.match(/\b(\d{4})\b/)?.[1] ?? NaN);
+  // 3012 = account not initialized: the wallet has no account for the token it pays with
+  if (n === 3012) return "The swap failed: this wallet holds none of the token it would pay with";
+  if (n === 6001) return "The swap failed: the price moved past the slippage limit, try again";
+  if (/insufficient/i.test(text)) return "The swap failed: not enough balance";
+  return text ? `The swap failed: ${text}` : `The swap failed (code ${r.code})`;
+}
+
 // ---------- read-only chain data (through /api/solana, the public RPC rejects browsers) ----------
 
 export interface MintInfo {

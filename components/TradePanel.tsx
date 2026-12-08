@@ -7,6 +7,7 @@ import { pct, price } from "@/lib/format";
 import {
   USDC,
   executeOrder,
+  executeProblem,
   fromBase64,
   getMintInfo,
   getBalances,
@@ -120,7 +121,10 @@ export function TradePanel({ ticker, symbol, mint, reference, confidence }: Trad
   // positive = worse for the user
   const cost = (ref?: number) => (perShare && ref ? (side === "buy" ? perShare / ref - 1 : ref / perShare - 1) : undefined);
   const vsRef = cost(reference?.price);
-  const problem = o && owner ? orderProblem(o) : null;
+  // JupiterZ (RFQ) quotes come with a transaction even when the wallet cannot pay, so check ourselves
+  const have = balances ? (side === "buy" ? balances.usdc : balances.token) : undefined;
+  const short = owner && have !== undefined && raw > have ? `Not enough ${side === "buy" ? "USDC" : symbol} in this wallet` : null;
+  const problem = short ?? (o && owner ? orderProblem(o) : null);
 
   const pick = (v: number) => {
     if (side === "buy") return setInput(String(v));
@@ -145,7 +149,7 @@ export function TradePanel({ ticker, symbol, mint, reference, confidence }: Trad
 
       setStep({ kind: "busy", text: "Sending to Solana…" });
       const res = await executeOrder(signed, order.requestId);
-      if (res.status !== "Success" || !res.signature) throw new Error(res.error || `Swap failed (code ${res.code})`);
+      if (res.status !== "Success" || !res.signature) throw new Error(executeProblem(res));
 
       const got = toUi(order.outAmount, side === "buy" ? token : USDC_INFO);
       setStep({
@@ -295,7 +299,7 @@ export function TradePanel({ ticker, symbol, mint, reference, confidence }: Trad
         )}
         {vsRef !== undefined && vsRef > WARN_COST && (
           <p className="trade-warn">
-            You would pay {pct(vsRef, 1).replace("+", "")} more than the {reference?.label}. A smaller order or waiting for
+            You would pay {pct(vsRef, 1).replace("+", "")} more than {reference?.label}. A smaller order or waiting for
             the open may be cheaper.
           </p>
         )}
