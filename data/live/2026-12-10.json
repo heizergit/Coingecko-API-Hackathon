@@ -2987,5 +2987,298 @@
    }
   }
  ],
- "result": null
+ "result": {
+  "scoredAt": "2026-12-10T15:25:26.127Z",
+  "tickers": {
+   "NVDA": {
+    "officialClose": 132.82,
+    "officialOpen": 130.77,
+    "actualGap": -0.015434,
+    "early": {
+     "at": "2026-12-10T08:25:26.390Z",
+     "predicted": 0.00435,
+     "confidence": "high",
+     "errorBp": 197.8,
+     "baselineErrorBp": 154.3,
+     "directionHit": false
+    },
+    "preOpen": {
+     "at": "2026-12-10T14:25:27.403Z",
+     "predicted": -0.014283,
+     "confidence": "high",
+     "errorBp": 11.5,
+     "baselineErrorBp": 154.3,
+     "directionHit": true
+    }
+   },
+   "TSLA": {
+    "officialClose": 349.02,
+    "officialOpen": 349.348,
+    "actualGap": 0.00094,
+    "early": {
+     "at": "2026-12-10T08:25:26.390Z",
+     "predicted": 0.008966,
+     "confidence": "high",
+     "errorBp": 80.3,
+     "baselineErrorBp": 9.4,
+     "directionHit": null
+    },
+    "preOpen": {
+     "at": "2026-12-10T14:25:27.403Z",
+     "predicted": 0.005615,
+     "confidence": "high",
+     "errorBp": 46.8,
+     "baselineErrorBp": 9.4,
+     "directionHit": null
+    }
+   },
+   "GOOGL": {
+    "officialClose": 282.54,
+    "officialOpen": 279.425,
+    "actualGap": -0.011025,
+    "early": {
+     "at": "2026-12-10T08:25:26.390Z",
+     "predicted": -0.002787,
+     "confidence": "high",
+     "errorBp": 82.4,
+     "baselineErrorBp": 110.3,
+     "directionHit": true
+    },
+    "preOpen": {
+     "at": "2026-12-10T14:25:27.403Z",
+     "predicted": -0.008317,
+     "confidence": "high",
+     "errorBp": 27.1,
+     "baselineErrorBp": 110.3,
+     "directionHit": true
+    }
+   },
+   "AAPL": {
+    "officialClose": 352.27,
+    "officialOpen": 348.2,
+    "actualGap": -0.011554,
+    "early": {
+     "at": "2026-12-10T08:25:26.390Z",
+     "predicted": -0.0078,
+     "confidence": "low",
+     "errorBp": 37.5,
+     "baselineErrorBp": 115.5,
+     "directionHit": true
+    },
+    "preOpen": {
+     "at": "2026-12-10T14:25:27.403Z",
+     "predicted": -0.006384,
+     "confidence": "medium",
+     "errorBp": 51.7,
+     "baselineErrorBp": 115.5,
+     "directionHit": true
+    }
+   },
+   "AMZN": {
+    "officialClose": 257.55,
+    "officialOpen": 254.78,
+    "actualGap": -0.010755,
+    "early": {
+     "at": "2026-12-10T08:25:26.390Z",
+     "predicted": -0.004058,
+     "confidence": "medium",
+     "errorBp": 67,
+     "baselineErrorBp": 107.6,
+     "directionHit": true
+    },
+    "preOpen": {
+     "at": "2026-12-10T14:25:27.403Z",
+     "predicted": -0.009255,
+     "confidence": "high",
+     "errorBp": 15,
+     "baselineErrorBp": 107.6,
+     "directionHit": true
+    }
+   },
+   "META": {
+    "officialClose": 651.17,
+    "officialOpen": 656.77,
+    "actualGap": 0.0086,
+    "early": {
+     "at": "2026-12-10T08:25:26.390Z",
+     "predicted": -0.002828,
+     "confidence": "high",
+     "errorBp": 114.3,
+     "baselineErrorBp": 86,
+     "directionHit": false
+    },
+    "preOpen": {
+     "at": "2026-12-10T14:25:27.403Z",
+     "predicted": 0.008501,
+     "confidence": "high",
+     "errorBp": 1,
+     "baselineErrorBp": 86,
+     "directionHit": true
+    }
+   },
+   "MSFT": {
+    "officialClose": 457.89,
+    "officialOpen": 453.413,
+    "actualGap": -0.009778,
+    "early": {
+     "at": "2026-12-10T08:25:26.390Z",
+     "predicted": -0.00364,
+     "confidence": "high",
+     "errorBp": 61.4,
+     "baselineErrorBp": 97.8,
+     "directionHit": true
+    },
+    "preOpen": {
+     "at": "2026-12-10T14:25:27.403Z",
+     "predicted": -0.005833,
+     "confidence": "high",
+     "errorBp": 39.4,
+     "baselineErrorBp": 97.8,
+     "directionHit": true
+    }
+   },
+   "MSTR": {
+    "officialClose": 70.1,
+    "officialOpen": 67.7,
+    "actualGap": -0.034237,
+    "early": {
+     "at": "2026-12-10T08:25:26.390Z",
+     "predicted": -0.046804,
+     "confidence": "medium",
+     "errorBp": 125.7,
+     "baselineErrorBp": 342.4,
+     "directionHit": true
+    },
+    "preOpen": {
+     "at": "2026-12-10T14:25:27.403Z",
+     "predicted": -0.034324,
+     "confidence": "high",
+     "errorBp": 0.9,
+     "baselineErrorBp": 342.4,
+     "directionHit": true
+    }
+   },
+   "CRCL": {
+    "officialClose": 48.78,
+    "officialOpen": 48.115,
+    "actualGap": -0.013633,
+    "early": {
+     "at": "2026-12-10T08:25:26.390Z",
+     "predicted": -0.02542,
+     "confidence": "high",
+     "errorBp": 117.9,
+     "baselineErrorBp": 136.3,
+     "directionHit": true
+    },
+    "preOpen": {
+     "at": "2026-12-10T14:25:27.403Z",
+     "predicted": -0.016991,
+     "confidence": "high",
+     "errorBp": 33.6,
+     "baselineErrorBp": 136.3,
+     "directionHit": true
+    }
+   },
+   "COIN": {
+    "officialClose": 107.39,
+    "officialOpen": 104.422,
+    "actualGap": -0.027638,
+    "early": {
+     "at": "2026-12-10T08:25:26.390Z",
+     "predicted": -0.033031,
+     "confidence": "low",
+     "errorBp": 53.9,
+     "baselineErrorBp": 276.4,
+     "directionHit": true
+    },
+    "preOpen": {
+     "at": "2026-12-10T14:25:27.403Z",
+     "predicted": -0.027219,
+     "confidence": "medium",
+     "errorBp": 4.2,
+     "baselineErrorBp": 276.4,
+     "directionHit": true
+    }
+   },
+   "HOOD": {
+    "officialClose": 74.35,
+    "officialOpen": 73.025,
+    "actualGap": -0.017821,
+    "early": {
+     "at": "2026-12-10T08:25:26.390Z",
+     "predicted": -0.00162,
+     "confidence": "low",
+     "errorBp": 162,
+     "baselineErrorBp": 178.2,
+     "directionHit": true
+    },
+    "preOpen": {
+     "at": "2026-12-10T14:25:27.403Z",
+     "predicted": -0.004458,
+     "confidence": "high",
+     "errorBp": 133.6,
+     "baselineErrorBp": 178.2,
+     "directionHit": true
+    }
+   },
+   "SPY": {
+    "officialClose": 724.75,
+    "officialOpen": 717.96,
+    "actualGap": -0.009369,
+    "early": {
+     "at": "2026-12-10T08:25:26.390Z",
+     "predicted": -0.002249,
+     "confidence": "high",
+     "errorBp": 71.2,
+     "baselineErrorBp": 93.7,
+     "directionHit": true
+    },
+    "preOpen": {
+     "at": "2026-12-10T14:25:27.403Z",
+     "predicted": -0.005032,
+     "confidence": "high",
+     "errorBp": 43.4,
+     "baselineErrorBp": 93.7,
+     "directionHit": true
+    }
+   },
+   "QQQ": {
+    "officialClose": 653.69,
+    "officialOpen": 646.866,
+    "actualGap": -0.010439,
+    "early": {
+     "at": "2026-12-10T08:25:26.390Z",
+     "predicted": -0.011043,
+     "confidence": "high",
+     "errorBp": 6,
+     "baselineErrorBp": 104.4,
+     "directionHit": true
+    },
+    "preOpen": {
+     "at": "2026-12-10T14:25:27.403Z",
+     "predicted": -0.012727,
+     "confidence": "high",
+     "errorBp": 22.9,
+     "baselineErrorBp": 104.4,
+     "directionHit": true
+    }
+   }
+  },
+  "summary": {
+   "early": {
+    "n": 13,
+    "maeModelBp": 90.6,
+    "maeBaselineBp": 139.4,
+    "directionHits": 10,
+    "directionCounted": 12
+   },
+   "preOpen": {
+    "n": 13,
+    "maeModelBp": 33.2,
+    "maeBaselineBp": 139.4,
+    "directionHits": 12,
+    "directionCounted": 12
+   }
+  }
+ }
 }
