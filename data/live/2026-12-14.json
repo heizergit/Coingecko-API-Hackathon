@@ -2985,6 +2985,155 @@
      "poolsUsed": 3
     }
    }
+  },
+  {
+   "at": "2026-12-12T15:25:25.999Z",
+   "phase": "weekend",
+   "rows": {
+    "META": {
+     "tokenPrice": 691.31956,
+     "tokenPriceAtClose": 687.138235,
+     "movePct": 0.006085,
+     "refClose": 687.34,
+     "impliedOpen": 691.5226,
+     "confidence": "medium",
+     "volumeSinceCloseUsd": 87609,
+     "pool": "3L7KbPVaAQA4UTecaGQYsm6UCq5F3sZM9zAYkxqYt63j",
+     "poolsUsed": 2
+    },
+    "HOOD": {
+     "tokenPrice": 67.459611,
+     "tokenPriceAtClose": 66.264823,
+     "movePct": 0.018031,
+     "refClose": 67.13,
+     "impliedOpen": 68.3404,
+     "confidence": "medium",
+     "volumeSinceCloseUsd": 19134,
+     "pool": "DXWbip5LducMAbDSSpLYz9Xik3253EPeAYQufQtx7LXs",
+     "poolsUsed": 2
+    },
+    "QQQ": {
+     "tokenPrice": 642.368969,
+     "tokenPriceAtClose": 639.761503,
+     "movePct": 0.004076,
+     "refClose": 640.57,
+     "impliedOpen": 643.1808,
+     "confidence": "medium",
+     "volumeSinceCloseUsd": 73504,
+     "pool": "GMjGLWzvK75LPetrgAmdeXnvxc4fUuQPwJxeQqTDU1aG",
+     "poolsUsed": 3
+    },
+    "MSTR": {
+     "tokenPrice": 62.973873,
+     "tokenPriceAtClose": 60.424929,
+     "movePct": 0.042184,
+     "refClose": 60.16,
+     "impliedOpen": 62.6978,
+     "confidence": "medium",
+     "volumeSinceCloseUsd": 40001,
+     "pool": "2ngTuP7xA581dqX9uJkGRqxmKuehY3k4SDfPebeoRG2J",
+     "poolsUsed": 3
+    },
+    "CRCL": {
+     "tokenPrice": 45.754882,
+     "tokenPriceAtClose": 44.165829,
+     "movePct": 0.035979,
+     "refClose": 44.08,
+     "impliedOpen": 45.666,
+     "confidence": "high",
+     "volumeSinceCloseUsd": 273065,
+     "pool": "GYqHjuDzTiw7i52Xv1qohDE6eJr6eSZpsrBVikGZyaFV",
+     "poolsUsed": 3
+    },
+    "SPY": {
+     "tokenPrice": 708.086408,
+     "tokenPriceAtClose": 705.28497,
+     "movePct": 0.003972,
+     "refClose": 705.29,
+     "impliedOpen": 708.0914,
+     "confidence": "medium",
+     "volumeSinceCloseUsd": 85841,
+     "pool": "6truu3rZuiB9rKQg4VYC3Dt3QwV7DgwGqXrYUcrvnDDE",
+     "poolsUsed": 3
+    },
+    "COIN": {
+     "tokenPrice": 100.25929,
+     "tokenPriceAtClose": 97.893647,
+     "movePct": 0.024165,
+     "refClose": 97.53,
+     "impliedOpen": 99.8869,
+     "confidence": "low",
+     "volumeSinceCloseUsd": 19151,
+     "pool": "w7SGmPeXoMCsjvXqgsAmUn56uypyDsjAtsxeVkaiqxa",
+     "poolsUsed": 3
+    },
+    "GOOGL": {
+     "tokenPrice": 271.640773,
+     "tokenPriceAtClose": 267.93634,
+     "movePct": 0.013826,
+     "refClose": 268.85,
+     "impliedOpen": 272.5671,
+     "confidence": "medium",
+     "volumeSinceCloseUsd": 79830,
+     "pool": "B8YAwjGYk6qidWzGBXMAxP7nYfG8g74EZ3Y4gFSsobRw",
+     "poolsUsed": 3
+    },
+    "AAPL": {
+     "tokenPrice": 340.473759,
+     "tokenPriceAtClose": 339.006577,
+     "movePct": 0.004328,
+     "refClose": 338.65,
+     "impliedOpen": 340.1156,
+     "confidence": "low",
+     "volumeSinceCloseUsd": 9135,
+     "pool": "CKwJZwm7oj3nu4653N1EpDrqXbXAYXoPFiPeEnLouF8y",
+     "poolsUsed": 3
+    },
+    "TSLA": {
+     "tokenPrice": 352.708474,
+     "tokenPriceAtClose": 348.561251,
+     "movePct": 0.011898,
+     "refClose": 349.17,
+     "impliedOpen": 353.3245,
+     "confidence": "medium",
+     "volumeSinceCloseUsd": 97433,
+     "pool": "8aDaBQkTrS6HVMjyc6EZebgdiaXhLYGriDWKWWp1NpFF",
+     "poolsUsed": 3
+    },
+    "AMZN": {
+     "tokenPrice": 253.332596,
+     "tokenPriceAtClose": 252.967915,
+     "movePct": 0.001442,
+     "refClose": 252.39,
+     "impliedOpen": 252.7538,
+     "confidence": "medium",
+     "volumeSinceCloseUsd": 29733,
+     "pool": "6m5aXAve4uh6Kt4ytKyCLWNMjd8PYP5vujwNCtycrUiD",
+     "poolsUsed": 3
+    },
+    "NVDA": {
+     "tokenPrice": 127.573827,
+     "tokenPriceAtClose": 128.019959,
+     "movePct": -0.003485,
+     "refClose": 127.53,
+     "impliedOpen": 127.0856,
+     "confidence": "high",
+     "volumeSinceCloseUsd": 570652,
+     "pool": "49iMatQtoyabsYAQc8GafVq6aeBFVDxSRH44oiatyyw6",
+     "poolsUsed": 3
+    },
+    "MSFT": {
+     "tokenPrice": 443.019203,
+     "tokenPriceAtClose": 439.867515,
+     "movePct": 0.007165,
+     "refClose": 439.91,
+     "impliedOpen": 443.062,
+     "confidence": "medium",
+     "volumeSinceCloseUsd": 23004,
+     "pool": "D6bRhQUcR9B7bPbbqgxpE17MjyUjBtr8hHQCcJoHrrv1",
+     "poolsUsed": 3
+    }
+   }
   }
  ],
  "result": null
