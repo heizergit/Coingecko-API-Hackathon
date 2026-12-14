@@ -48,6 +48,19 @@ The live record runs since 4 December 2026 and is shown on the site with every s
 weekend (7 December) was recorded from too few snapshots, because GitHub's own scheduler skipped most runs.
 Since 8 December an external scheduler starts the bot every hour.
 
+Live result after 7 closures (4–14 December 2026, two of them weekends), same scoring as the backtest:
+
+| Forecast read | Stock-closures | Direction right | Average error | Baseline error | Error change |
+|---|---:|---:|---:|---:|---:|
+| 3:30 AM ET | 78 | 34 / 46 (73.9 %) | 1.38 % | 1.23 % | +12 % |
+| Last hourly snapshot before the open (9:25 AM ET) | 91 | 49 / 59 (83.1 %) | 0.78 % | 1.29 % | −39 % |
+
+Just before the open, the live forecast holds up. The early read at 3:30 AM ET does not beat "no gap" yet.
+The weekend of 11–14 December shows both sides: Tesla's token priced the open at $357.39 (+2.35 %), and
+it opened at $357.21 (+2.30 %). Most other gaps stayed under 0.5 %, while the tokens priced in more than
+came, which made the average error at 3:30 AM ET larger than the baseline. Seven closures are too few to
+confirm or reject the backtest; the bot keeps scoring every one.
+
 The backtest uses the largest pool of each stock. The live forecast weights up to three pools (see below);
 on recent closures that lowered the error slightly (1.70 % vs. 1.74 % at 3:30 AM ET).
 
