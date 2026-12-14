@@ -109,7 +109,7 @@ You need Node.js 22.18 or newer (the scripts import the TypeScript modules direc
 with access to the Pro API.
 
 ```bash
-git clone https://github.com/soladiaa/Coingecko-API-Hackathon.git
+git clone https://github.com/heizergit/Coingecko-API-Hackathon.git
 cd Coingecko-API-Hackathon
 npm ci
 cp .env.example .env        # then put your key into .env
