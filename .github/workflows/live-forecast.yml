@@ -27,7 +27,11 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
+      # Check out the newest main, not the commit the run was triggered on: a run that waited in the
+      # concurrency queue would otherwise start from a stale data/live and conflict when it pushes.
       - uses: actions/checkout@v4
+        with:
+          ref: main
 
       - uses: actions/setup-node@v4
         with:
