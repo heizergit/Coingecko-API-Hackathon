@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-18T14:25:35.399Z",
+ "updatedAt": "2026-12-18T15:25:32.394Z",
  "closures": [
   {
    "openDate": "2026-12-04",
@@ -180,22 +180,40 @@
     "directionHits": 12,
     "directionCounted": 12
    }
+  },
+  {
+   "openDate": "2026-12-18",
+   "kind": "overnight",
+   "early": {
+    "n": 13,
+    "maeModelBp": 68.6,
+    "maeBaselineBp": 157.1,
+    "directionHits": 7,
+    "directionCounted": 8
+   },
+   "preOpen": {
+    "n": 13,
+    "maeModelBp": 50.8,
+    "maeBaselineBp": 157.1,
+    "directionHits": 7,
+    "directionCounted": 8
+   }
   }
  ],
  "overall": {
   "early": {
-   "n": 117,
-   "maeModelBp": 124,
-   "maeBaselineBp": 139.2,
-   "directionHits": 62,
-   "directionCounted": 76
+   "n": 130,
+   "maeModelBp": 118.5,
+   "maeBaselineBp": 141,
+   "directionHits": 69,
+   "directionCounted": 84
   },
   "preOpen": {
-   "n": 130,
-   "maeModelBp": 68,
-   "maeBaselineBp": 141.9,
-   "directionHits": 78,
-   "directionCounted": 89
+   "n": 143,
+   "maeModelBp": 66.5,
+   "maeBaselineBp": 143.3,
+   "directionHits": 85,
+   "directionCounted": 97
   }
  }
 }
