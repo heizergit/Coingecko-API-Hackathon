@@ -1,6 +1,6 @@
 {
  "source": "Yahoo Finance daily bars and Solana mint multipliers, recorded by scripts/live.mjs",
- "updatedAt": "2026-12-18T02:25:24.147Z",
+ "updatedAt": "2026-12-18T04:25:31.361Z",
  "tickers": {
   "NVDA": [
    {
@@ -1437,9 +1437,9 @@
   },
   "SPY": {
    "decimals": 8,
-   "multiplier": 1.0057321559499792,
-   "newMultiplier": 1.007474126658766,
-   "switchAt": 1793454300
+   "multiplier": 1.0097654634480615,
+   "newMultiplier": 1.0097654634480615,
+   "switchAt": 1797562800
   },
   "QQQ": {
    "decimals": 8,
